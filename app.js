@@ -1,10 +1,10 @@
 (() => {
   'use strict';
-  const { gear, dungeons, tokens, sources } = window.WOW_DATA;
+  const { gear, dungeons, tokens, comparisonGear } = window.WOW_DATA;
   const {item:itemLink, route:routeLink} = window.WOW_POPUP;
   const matchesDungeon = (item, id) => (item.dungeons || [item.dungeon]).includes(id);
   const STORAGE_KEY = 'wowforever-druid-progress-v1';
-  const allGearIds = new Set([...gear, ...window.WOW_SET.upgrades].map(item => item.id));
+  const allGearIds = new Set([...gear, ...window.WOW_SET.upgrades, ...comparisonGear].map(item => item.id));
   const allTokenIds = new Set(tokens.map(item => item.id));
   const defaults = () => ({ version: 1, owned: [], purchased: [], selected: tokens.filter(item => item.recommended).map(item => item.id), coinHeld: 0 });
   let state = load();

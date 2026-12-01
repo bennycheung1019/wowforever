@@ -1,8 +1,8 @@
 (() => {
   'use strict';
   const details = window.WOW_ITEM_DETAILS;
-  const {gear,tokens,sources} = window.WOW_DATA;
-  const items = new Map([...gear, ...tokens, ...window.WOW_SET.upgrades].map(item => [item.id, item]));
+  const {gear,tokens,comparisonGear,sources} = window.WOW_DATA;
+  const items = new Map([...gear, ...tokens, ...window.WOW_SET.upgrades, ...comparisonGear].map(item => [item.id, item]));
   const safe = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const icon = item => `<img class="wow-icon" alt="" decoding="async" loading="lazy" src="https://wow.zamimg.com/images/wow/icons/medium/${details[item.id].icon}.jpg">`;
   const itemUrl = data => `https://www.wowhead.com/forever/tw/item=${data.id}`;

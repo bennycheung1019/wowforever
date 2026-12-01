@@ -2,6 +2,11 @@
 // Based on the linked Wowhead Forever pre-raid guides; situational effects are called out below.
 window.WOW_RANKINGS = {
   feral: [
+    {slot:'雙手武器', items:[
+      ['unstoppable-force',1,'貓德團本前攻略首選；奧山崇拜後購買。'],
+      ['ice-barbed-spear',2,'奧山贏一場後的任務選項，適合當過渡。'],
+      ['bonecrusher',2,'厄運西任務路線。對不死生物有額外攻強。']
+    ]},
     {slot:'頭部', items:[['eye-rend',1,'穩定的貓德副本首選。'],['ghostshroud',2,'雷德之眼未到手時可用。'],['mask-unforgiven',3,'過渡選擇。']]},
     {slot:'肩部', items:[['dark-warder',1,'這份副本清單中較強。'],['death-clutch',2,'過渡選擇。']]},
     {slot:'披風', items:[['cape-black-baron',1,'這份清單中的首選。'],['blackveil',2,'先穿，等黑爵士的斗篷。'],['shadow-prowler',3,'較容易替換的過渡品。']]},
@@ -13,6 +18,20 @@ window.WOW_RANKINGS = {
     {slot:'飾品', items:[['blackhand-breadth',1,'穩定輸出選擇。'],['hand-justice',1,'效果型替代，與黑手飾物可同時裝備；實際收益視戰鬥而定。']]}
   ],
   resto: [
+    {slot:'主手', items:[
+      ['gift-elven-magi',1,'團本前攻略首選，可搭配生命花環或波尼的玫瑰。'],
+      ['lorespinner',2,'厄運東任務獎勵，可先配一件治療副手。'],
+      ['hammer-grace',3,'七賢之箱的單手治療錘。']
+    ]},
+    {slot:'副手', items:[
+      ['lifegiver',1,'團本前攻略首選，有治療和回魔。需要奧山崇拜。'],
+      ['penelope-rose',2,'通靈學院任務替代，有智力和精神，可配同一把主手。']
+    ]},
+    {slot:'雙手武器', items:[
+      ['brightwood-staff',1,'攻略的雙手首選。世界掉落，可比較拍賣場價格。'],
+      ['grand-crusader-hammer',2,'斯坦索姆可刷的雙手治療錘。'],
+      ['staff-metanoia',3,'通靈學院掉落法杖，適合主手和副手還未湊齊時使用。']
+    ]},
     {slot:'頸部', items:[['animated-chain',1,'這份清單中的治療首選。'],['heart-fiend',2,'強力替代。']]},
     {slot:'肩部', items:[['scarlet-mantle',1,'過渡品；完整攻略另有更強選擇。']]},
     {slot:'披風', items:[['archivist-cape',1,'偏治療量。'],['drape-recovery',2,'真幣披風；先比較成本與現有披風。'],['soulwoven',3,'過渡選擇。']]},
@@ -23,9 +42,6 @@ window.WOW_RANKINGS = {
     {slot:'腳部', items:[['ogreseer-boots',1,'較佳的常駐選擇。'],['faith-healer',2,'過渡選擇。']]},
     {slot:'戒指', items:[['band-mending',1,'治療首選之一。'],['blessed-band',1,'真幣首選之一；兩個戒指欄可同時裝備。'],['emerald-ring',2,'未取得兩件首選前可用。']]},
     {slot:'飾品', items:[['serenity',1,'偏治療量；近期版本曾調整屬性，購買前核對提示框。'],['royal-seal',1,'穩定治療收益，可與另一飾品搭配。'],['mindtap',1,'每 5 秒回魔；主動回魔會暫時降低智力，依戰鬥長度選用。'],['second-wind',2,'短時間回魔替代。']]},
-    {slot:'主手', items:[['gift-elven-magi',1,'單手配副手的主手選擇。']]},
-    {slot:'副手', items:[['penelope-rose',1,'需搭配主手；不能單獨與雙手武器比較。']]},
-    {slot:'雙手武器', items:[['staff-metanoia',1,'與「主手＋副手」屬不同組合，請連同副手屬性比較。']]},
     {slot:'神像', items:[['idol-synthesis',1,'真幣目標；效果視常用治療法術而定。']]}
   ]
 };

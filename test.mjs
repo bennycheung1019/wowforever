@@ -6,7 +6,7 @@ const context = { window: {} };
 for (const file of ['data.js','item-details.js','sets.js','acquisition.js','rankings.js']) {
   vm.runInNewContext(readFileSync(new URL(file, import.meta.url), 'utf8'), context);
 }
-const { gear, tokens, dungeons, sources } = context.window.WOW_DATA;
+const { gear, tokens, comparisonGear, dungeons, sources } = context.window.WOW_DATA;
 assert.equal(new Set(gear.map(item => item.id)).size, gear.length, '裝備 ID 重複');
 assert.equal(new Set(tokens.map(item => item.id)).size, tokens.length, '代幣 ID 重複');
 for (const item of gear) {
@@ -23,7 +23,7 @@ console.log(`通過：${gear.length} 件裝備、${tokens.length} 件兌換品�
 const details = context.window.WOW_ITEM_DETAILS;
 const rankings = context.window.WOW_RANKINGS;
 const {pieces, upgrades} = context.window.WOW_SET;
-const allItems = [...gear, ...tokens, ...upgrades];
+const allItems = [...gear, ...tokens, ...upgrades, ...comparisonGear];
 assert.equal(Object.keys(details).length, allItems.length, '物品提示數量不符');
 assert.equal(new Set(Object.values(details).map(item => item.id)).size, allItems.length);
 for (const item of allItems) {

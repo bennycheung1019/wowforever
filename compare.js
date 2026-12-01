@@ -1,10 +1,10 @@
 (() => {
   'use strict';
-  const {gear, tokens} = window.WOW_DATA;
+  const {gear, tokens, comparisonGear} = window.WOW_DATA;
   const {pieces, stages, upgrades} = window.WOW_SET;
   const ranks = window.WOW_RANKINGS;
   const {item:itemButton, route:routeButton} = window.WOW_POPUP;
-  const items = new Map([...gear, ...tokens, ...upgrades].map(item => [item.id, item]));
+  const items = new Map([...gear, ...tokens, ...upgrades, ...comparisonGear].map(item => [item.id, item]));
   const storageKey = 'wowforever-druid-progress-v1';
   const $ = id => document.getElementById(id);
   let spec = new URLSearchParams(location.search).get('spec') === 'resto' ? 'resto' : 'feral';
@@ -53,6 +53,22 @@
       <div class="source-links"><a href="${window.WOW_DATA.sources.sets}" target="_blank" rel="noopener noreferrer">Forever 套裝任務攻略</a><a href="https://www.wowhead.com/forever/item-set=1667" target="_blank" rel="noopener noreferrer">T0.5 套裝效果與變體</a></div>`;
   }
 
+  const weaponSlots = ['主手','副手','雙手武器'];
+  function renderWeaponGuide() {
+    $('weaponSummary').textContent = spec === 'resto'
+      ? '刷本先追精靈法師的禮物＋波尼的玫瑰。奧山崇拜後可把副手換成生命花環。已有雙手杖或錘時，拿整組主手＋副手的治療、回魔和附魔一起比。'
+      : '貓德團本前攻略以雙手武器為主。穿雙手時副手欄會留空。已拿到單手時，可把主手＋副手的總屬性與雙手武器比較，優先看貓形態適用的攻強、敏捷和命中。';
+    $('weaponNav').innerHTML = ranks[spec].filter(group => weaponSlots.includes(group.slot)).map(group =>
+      `<a href="#slot-${encodeURIComponent(group.slot)}">${group.slot}</a>`
+    ).join('');
+  }
+  $('weaponNav').addEventListener('click', event => {
+    if (!event.target.closest('a')) return;
+    $('compareSearch').value = '';
+    $('compareOwnedOnly').checked = false;
+    renderRankings(progress());
+  });
+
   function renderRankings(state) {
     const query = $('compareSearch').value.trim().toLocaleLowerCase();
     const ownedOnly = $('compareOwnedOnly').checked;
@@ -90,6 +106,7 @@
   function render() {
     const state = progress();
     renderSet(state);
+    renderWeaponGuide();
     renderRankings(state);
   }
   document.querySelectorAll('[data-spec]').forEach(button => button.addEventListener('click', () => {

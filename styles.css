@@ -57,3 +57,10 @@
   .set-guide>summary span {display:block;margin-left:1.15rem}
   .item-popup {max-height:min(70dvh,calc(100dvh - 20px))}
 }
+
+.weapon-guide {padding:13px 16px;margin:0 0 16px;scroll-margin-top:14px}
+.weapon-guide h2 {font-size:1rem;margin:0 0 5px}
+.weapon-guide p {color:var(--muted);line-height:1.6;font-size:.86rem;margin:0}
+.weapon-guide .source-links {margin:10px 0 0}
+.set-home-link + .set-home-link {margin-inline-start:1rem}
+@media (max-width:520px) {.set-home-link + .set-home-link {margin-inline-start:0}}

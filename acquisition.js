@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const {gear, tokens, sources} = window.WOW_DATA;
+  const {gear, tokens, comparisonGear, sources} = window.WOW_DATA;
   const {upgrades} = window.WOW_SET;
   const wowhead = 'https://www.wowhead.com/forever/';
   const kirtonos = [
@@ -8,7 +8,39 @@
     '接下一步，打詹迪斯·巴羅夫，取卡斯迪諾夫的恐懼之袋。交給伊娃，接傳令官基爾圖諾斯並取得無辜者之血。',
     '在通靈學院內陽台的火盆放入無辜者之血，擊敗召出的基爾圖諾斯。只刷掉落時可請有血的隊友召喚。'
   ];
+  const avVendor = [
+    '先把奧特蘭克山谷陣營聲望升到崇拜。聯盟是雷矛衛隊，部落是霜狼氏族。',
+    '向陣營軍需官用金幣購買。可在奧特蘭克山脈的戰場入口找商人，聯盟找 Thanthaldis Snowgleam，部落找 Jekyll Flandring。'
+  ];
+  const sevenChest = [
+    '黑石深淵走深層路線，過弗萊拉斯大使及鑄造廠後進七賢房。向杜姆雷爾（Doom’rel）發起挑戰。',
+    '依序打完七個矮人幽靈，再開房內生成的七賢之箱。'
+  ];
+  const letHersWeb = [
+    '54 級起，聯盟到菲拉斯羽月要塞（約 30, 46）找 Latronicus Moonspear，部落到莫沙徹營地（約 76, 43）找 Talo Thornhoof 接蕾瑟塔蒂絲的網。',
+    '到厄運之槌東區擊敗蕾瑟塔蒂絲並拾取她的網，再回原接任務的 NPC 選獎勵。'
+  ];
   const routes = {
+    'unstoppable-force': {steps:avVendor},
+    'lifegiver': {steps:avVendor},
+    'ice-barbed-spear': {
+      routeUrl:wowhead + 'item=19106',
+      steps:[
+        '58 級起，先在奧特蘭克山谷入口接奧特蘭克之戰前置。聯盟找 Prospector Stonehewer，部落找 Voggah Deathgrip。',
+        '贏一場奧特蘭克山谷並交前置，再接雷矛英雄（聯盟）或霜狼英雄（部落）。若入口 NPC 沒提供後續，到戰場內己方將軍房查看。',
+        '從英雄任務的武器獎勵中選冰刺長矛。'
+      ]
+    },
+    'bonecrusher': {
+      routeUrl:wowhead + 'quest=7462',
+      steps:[
+        '56 級起，到厄運之槌西區高等精靈庭院二樓找辛德拉古靈，先接 The Madness Within。',
+        '清掉守護水晶塔的小怪，擊敗伊莫塔爾和托塞德林王子，回辛德拉古靈交任務。',
+        '接「辛德拉的寶藏」，在厄運西圖書館開辛德拉的寶藏，選折骨者。'
+      ]
+    },
+    'lorespinner': {routeUrl:wowhead + 'item=18491', steps:letHersWeb},
+    'hammer-grace': {routeUrl:wowhead + 'object=169243', steps:sevenChest},
     'band-mending': {
       source:'血色區 · 達索漢；或索索斯與賈林的遺物箱',
       method:'掉落／召喚寶箱',
@@ -19,10 +51,7 @@
         '在血色區尾王巴納札爾的房間使用火盆。擊敗索索斯與賈林後，開兩人留下的遺物箱。'
       ]
     },
-    'ghostshroud': {
-      routeUrl:wowhead + 'object=169243',
-      steps:['黑石深淵走深層路線，過弗萊拉斯大使及鑄造廠後進七賢房。向 杜姆雷爾（Doom’rel）發起挑戰。','依序打完七個矮人幽靈，再開房內生成的七賢之箱。']
-    },
+    'ghostshroud': {routeUrl:wowhead + 'object=169243', steps:sevenChest},
     'blackhand-breadth': {
       source:'聯盟：達基薩斯將軍任務；部落：雷德·黑手任務',
       routeUrl:wowhead + 'item=13965',
@@ -41,10 +70,7 @@
       method:'特殊召喚', routeUrl:wowhead + 'quest=5384',
       steps:[...kirtonos,'「惡魔之心」是召出的首領掉落，殺完後查看戰利品。']
     },
-    'warpwood-bracers': {
-      routeUrl:wowhead + 'item=270124',
-      steps:['54 級起，聯盟到菲拉斯羽月要塞（約 30, 46）找 Latronicus Moonspear；部落到莫沙徹營地（約 76, 43）找 Talo Thornhoof 接蕾瑟塔蒂絲的網。','到厄運之槌東區擊敗蕾瑟塔蒂絲，拾取她的網。回原接任務的 NPC，選護腕獎勵。']
-    },
+    'warpwood-bracers': {routeUrl:wowhead + 'item=270124', steps:letHersWeb},
     'royal-seal': {
       routeUrl:wowhead + 'quest=7506',
       steps:['取得德魯伊職業書《翡翠夢境》（厄運之槌掉落，可向玩家或拍賣場買）。54 級起在背包右鍵讀書接任務。','找厄運之槌圖書館的博學者 Javon 交書。可走西區前往圖書館，或從北區帶新月鑰匙走捷徑；鑰匙可在東區追捕普希林取得。']
@@ -75,7 +101,7 @@
       steps:['在通靈學院打血骨傀儡拿觀察室鑰匙，進觀察室找維克圖斯。','若隊友有「黎明先鋒」（Dawn’s Gambit）的任務道具，可在觀察室內使用，再清場擊敗維克圖斯。披風列為首領掉落，任務本身是另一項獎勵。']
     }
   };
-  for (const item of [...gear, ...tokens, ...upgrades]) {
+  for (const item of [...gear, ...tokens, ...upgrades, ...comparisonGear]) {
     const details = window.WOW_ITEM_DETAILS[item.id];
     Object.assign(item, {name:details.name, original:details.english, ...routes[item.id]});
     item.itemUrl = wowhead + `item=${details.id}`;

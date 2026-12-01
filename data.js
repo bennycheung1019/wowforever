@@ -52,6 +52,17 @@ window.WOW_DATA = {
     {id:'emerald-ring',name:'Emerald Flame Ring',slot:'戒指',spec:'resto',dungeon:'dm',source:'厄運西 · 托塞德林王子',priority:'medium',method:'需求',certainty:'guide',ref:'resto'},
     {id:'gloves-restoration',name:'Gloves of Restoration',slot:'手套',spec:'resto',dungeon:'dm',source:'厄運東 · 奧茲恩',priority:'medium',method:'需求',certainty:'guide',ref:'resto'}
   ],
+  // Weapon targets shown in the comparison guide, including battleground and world sources.
+  comparisonGear: [
+    {id:'unstoppable-force',slot:'雙手武器',spec:'feral',source:'奧特蘭克山谷崇拜 · 陣營軍需官',method:'聲望商人'},
+    {id:'ice-barbed-spear',slot:'雙手武器',spec:'feral',source:'奧特蘭克山谷勝場任務獎勵',method:'任務'},
+    {id:'bonecrusher',slot:'雙手武器',spec:'feral',source:'厄運之槌西區 · 辛德拉的寶藏',method:'任務'},
+    {id:'lifegiver',slot:'副手',spec:'resto',source:'奧特蘭克山谷崇拜 · 陣營軍需官',method:'聲望商人'},
+    {id:'lorespinner',slot:'主手',spec:'resto',source:'厄運之槌東區 · 蕾瑟塔蒂絲的網',method:'任務'},
+    {id:'hammer-grace',slot:'主手',spec:'resto',source:'黑石深淵 · 七賢之箱',method:'寶箱'},
+    {id:'grand-crusader-hammer',slot:'雙手武器',spec:'resto',source:'斯坦索姆血色區尾王 · 大十字軍達索漢／巴納札爾',method:'需求'},
+    {id:'brightwood-staff',slot:'雙手武器',spec:'resto',source:'世界掉落 · 可找拍賣場',method:'世界掉落'}
+  ],
   tokens: [
     {id:'serenity',name:'平靜力場',original:'Serenity Field',slot:'飾品',spec:'resto',price:125,recommended:true,ref:'resto'},
     {id:'blessed-band',name:'祝福聖光指環',original:'Blessed Band of Light',slot:'戒指',spec:'resto',price:75,recommended:true,ref:'resto'},

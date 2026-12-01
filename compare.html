@@ -23,6 +23,7 @@
       <a class="side-link" href="index.html">返回副本 Need 清單</a>
       <div class="side-label">選擇專精</div>
       <div class="spec-switch" aria-label="專精切換"><button type="button" data-spec="feral">貓德 DPS</button><button type="button" data-spec="resto">恢復德</button></div>
+      <a class="side-link" href="#weapon-guide">武器比較</a>
       <a class="side-link" href="#druid-set">T0／T0.5 套裝路線</a>
       <div class="side-label">快速跳到部位</div>
       <nav id="slotNav" class="slot-nav" aria-label="裝備部位"></nav>
@@ -33,6 +34,11 @@
       <section class="compare-hero"><div class="kicker">裝備選擇指南</div><h1>同一部位，<em>哪件更適合你？</em></h1><p>先選專精，再看各部位的順序、用途和你已取得的裝備。停留或點按物品名稱看繁中屬性，選「查看步驟」可讀取任務或召喚流程。</p></section>
       <div class="compare-toolbar"><div class="spec-switch mobile-spec" aria-label="專精切換"><button type="button" data-spec="feral">貓德 DPS</button><button type="button" data-spec="resto">恢復德</button></div><label class="search-wrap compare-search"><span aria-hidden="true">⌕</span><input id="compareSearch" type="search" placeholder="搜尋裝備或部位…" autocomplete="off"><span class="sr-only">搜尋裝備或部位</span></label><label class="check-filter"><input id="compareOwnedOnly" type="checkbox"> 只看已取得</label><span id="compareCount" class="compare-count"></span></div>
       <div class="compare-notice"><strong>排序怎麼看</strong><p>散件順序以<strong>本站追蹤範圍</strong>為準。「四件目標」以套裝效果評估。相同名次可依戰鬥長短、回魔、套裝效果和其他裝備調整。戒指、飾品可各裝兩件；主手＋副手要與雙手武器整組比較。來源是 Wowhead Forever 專精指南；屬性以目前遊戲內為準。</p></div>
+      <section id="weapon-guide" class="panel weapon-guide" aria-labelledby="weaponTitle">
+        <h2 id="weaponTitle">武器比較</h2>
+        <p id="weaponSummary"></p>
+        <nav id="weaponNav" aria-label="武器部位" class="source-links"></nav>
+      </section>
       <details id="druid-set" class="panel set-guide">
         <summary><strong>野性之心 T0 → 野獸之心 T0.5</strong><span id="setSummary"></span></summary>
         <div id="setGuide"></div>

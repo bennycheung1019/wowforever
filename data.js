@@ -3,7 +3,7 @@ window.WOW_DATA = {
   sources: {
     feral: 'https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-dps',
     resto: 'https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear',
-    coins: 'https://www.wowhead.com/forever/currency=2804/tarnished-undermine-real'
+    coins: 'https://www.wowhead.com/forever/guide/currency/tarnished-undermine-real-overview'
   },
   dungeons: [
     { id: 'strath', name: '斯坦索姆', short: 'STRAT', detail: '血色區 / 亡靈區' },

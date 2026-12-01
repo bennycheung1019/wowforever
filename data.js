@@ -3,7 +3,8 @@ window.WOW_DATA = {
   sources: {
     feral: 'https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-dps',
     resto: 'https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear',
-    coins: 'https://www.wowhead.com/forever/guide/currency/tarnished-undermine-real-overview'
+    coins: 'https://www.wowhead.com/forever/guide/currency/tarnished-undermine-real-overview',
+    alterac: 'https://us.forums.blizzard.com/en/wow/t/alterac-valley-adjustments-november-25/2429074/1'
   },
   dungeons: [
     { id: 'strath', name: '斯坦索姆', short: 'STRAT', detail: '血色區 / 亡靈區' },
@@ -31,6 +32,7 @@ window.WOW_DATA = {
     {id:'mask-unforgiven',name:'不可寬恕者的面具',original:'Mask of the Unforgiven',slot:'頭部',spec:'feral',dungeon:'strath',source:'不可寬恕者 · 亡靈區',priority:'medium',method:'需求',certainty:'guide',ref:'feral'},
     {id:'scarlet-mantle',name:'血色十字軍護肩',original:'Mantle of the Scarlet Crusade',slot:'肩部',spec:'resto',dungeon:'strath',source:'炮手威利 · 血色區',priority:'medium',method:'需求',certainty:'guide',ref:'resto'},
     {id:'dark-warder',name:"Dark Warder's Pauldrons",slot:'肩部',spec:'feral',dungeon:'brd',source:'守衛斯迪爾基斯',priority:'high',method:'需求',certainty:'guide',ref:'feral'},
+    {id:'idol-ferocity',slot:'神像',spec:'feral',dungeon:'brd',source:'洛考爾（Lord Roccor） · 副本入口附近的監獄環道',priority:'medium',method:'需求',certainty:'guide',ref:'feral'},
     {id:'swiftwalker',name:'Swiftwalker Boots',slot:'腳部',spec:'feral',dungeon:'brd',source:'副本區域掉落；非指定 Boss',priority:'high',method:'區域掉落',certainty:'guide',ref:'feral'},
     {id:'blackveil',name:'Blackveil Cape',slot:'披風',spec:'feral',dungeon:'brd',source:'審訊官格斯塔恩',priority:'medium',method:'需求',certainty:'guide',ref:'feral'},
     {id:'ghostshroud',name:'Ghostshroud',slot:'頭部',spec:'feral',dungeon:'brd',source:'七賢之箱',priority:'medium',method:'寶箱',certainty:'guide',ref:'feral'},
@@ -67,6 +69,7 @@ window.WOW_DATA = {
     {id:'serenity',name:'平靜力場',original:'Serenity Field',slot:'飾品',spec:'resto',price:125,recommended:true,ref:'resto'},
     {id:'blessed-band',name:'祝福聖光指環',original:'Blessed Band of Light',slot:'戒指',spec:'resto',price:75,recommended:true,ref:'resto'},
     {id:'idol-synthesis',name:'Idol of Synthesis',slot:'神像',spec:'resto',price:50,recommended:true,ref:'resto'},
+    {id:'howling-idol',slot:'神像',spec:'feral',price:50,recommended:false,ref:'feral'},
     {id:'shifters-belt',name:"Shifter's Belt",slot:'腰帶',spec:'feral',price:100,recommended:false,ref:'feral'},
     {id:'cutthroats-signet',name:"Cutthroat's Signet",slot:'戒指',spec:'feral',price:75,recommended:false,ref:'feral'},
     {id:'drape-recovery',name:'Drape of Recovery',slot:'披風',spec:'resto',price:75,recommended:false,ref:'resto'}

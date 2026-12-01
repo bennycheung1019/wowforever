@@ -6,14 +6,15 @@
   <meta name="theme-color" content="#101914">
   <meta name="description" content="WoW Forever 60 級德魯伊單人刷裝、野外任務、製作及活動路線。">
   <title>單人刷裝｜WoW Forever 德魯伊</title>
-  <link rel="stylesheet" href="styles.css?v=solo-1">
-  <script src="data.js?v=solo-1" defer></script>
-  <script src="item-details.js?v=solo-1" defer></script>
-  <script src="sets.js?v=solo-1" defer></script>
-  <script src="solo-data.js?v=solo-1" defer></script>
-  <script src="acquisition.js?v=solo-1" defer></script>
-  <script src="item-popup.js?v=solo-1" defer></script>
-  <script src="solo.js?v=solo-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=rank-2">
+  <script src="data.js?v=rank-2" defer></script>
+  <script src="item-details.js?v=rank-2" defer></script>
+  <script src="sets.js?v=rank-2" defer></script>
+  <script src="solo-data.js?v=rank-2" defer></script>
+  <script src="acquisition.js?v=rank-2" defer></script>
+  <script src="item-popup.js?v=rank-2" defer></script>
+  <script src="rankings.js?v=rank-2" defer></script>
+  <script src="solo.js?v=rank-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至單人刷裝</a>
@@ -30,7 +31,7 @@
     <section class="compare-hero solo-hero" aria-labelledby="soloTitle">
       <div class="kicker">貓德 DPS × 恢復德</div>
       <h1 id="soloTitle">單人刷裝</h1>
-      <p>按專精找今天能做的事。可直接去野外收材料、做活動交件，或到主城查可交易裝備。精英任務另有難度標示。</p>
+      <p>不用先組隊就能開始。可單排戰場、刷野外材料、做任務或找拍賣場成品。每件裝備都顯示同專精的部位排名，點排名可跳到指南比較。</p>
     </section>
     <div class="filters solo-filters">
       <label>專精
@@ -43,6 +44,7 @@
       <label>取得方式
         <select id="soloMethod">
           <option value="all">全部方式</option>
+          <option value="pvp">可單排 PvP</option>
           <option value="event">野外材料與活動</option>
           <option value="craft">刷材料與製作</option>
           <option value="market">拍賣場與單人準備</option>

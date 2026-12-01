@@ -77,7 +77,7 @@
 .page-tabs a:hover,.page-tabs a:focus-visible {color:var(--text);background:#25382a}
 .page-tabs a[aria-current="page"] {border-bottom-color:var(--gold);color:#ffe0a1;background:#263428}
 .sidebar {top:54px;height:calc(100vh - 54px)}
-.gear-panel,.rank-card,.weapon-guide,.set-guide {scroll-margin-top:68px}
+.gear-panel,.rank-card,.rank-row,.weapon-guide,.set-guide,.solo-card {scroll-margin-top:68px}
 .skip:focus {z-index:60}
 .loot-tag {display:inline-block;margin:.3rem .4rem .05rem 0;padding:.14rem .42rem;border-radius:4px;font-size:.76rem;font-weight:650}
 .loot-need {color:#c3e0ff;background:#223853}
@@ -93,6 +93,10 @@
 .solo-card header {display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
 .solo-card header label {margin-left:auto;grid-column:auto}
 .solo-card h3 {margin:10px 0 3px;font-size:1.04rem}
+.solo-rank {display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 8px}
+.solo-rank a,.route-crosslink {color:#e5c7ff}
+.route-crosslink {display:inline-block;margin-inline:0 .65rem}
+.solo-card>.route-crosslink {margin-inline:.65rem 0}
 .solo-place {margin:0;color:#e6cc96;font-size:.86rem;font-weight:650}
 .solo-card ol {padding-left:1.35rem;margin:10px 0 12px;color:var(--muted);line-height:1.65;font-size:.88rem}
 .solo-card li+li {margin-top:.35rem}

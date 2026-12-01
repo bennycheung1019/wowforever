@@ -8,9 +8,11 @@
     '接下一步，打詹迪斯·巴羅夫，取卡斯迪諾夫的恐懼之袋。交給伊娃，接傳令官基爾圖諾斯並取得無辜者之血。',
     '在通靈學院內陽台的火盆放入無辜者之血，擊敗召出的基爾圖諾斯。只刷掉落時可請有血的隊友召喚。'
   ];
+  const avQueue = '可獨自向戰場軍官排隊，配對後加入己方戰場隊伍。聯盟可到暴風城找 Thelman Slatefist，部落可到奧格瑪找 Kartra Bloodsnarl。';
   const avVendor = [
-    '先把奧特蘭克山谷陣營聲望升到崇拜。聯盟是雷矛衛隊，部落是霜狼氏族。',
-    '向陣營軍需官用金幣購買。可在奧特蘭克山脈的戰場入口找商人，聯盟找 Thanthaldis Snowgleam，部落找 Jekyll Flandring。'
+    avQueue,
+    '跟隊拿塔、墓地、礦坑並擊殺中尉，累積己方聲望至崇拜（聯盟雷矛衛隊／部落霜狼氏族）。Forever 11 月 25 日調整後，這些目標給的聲望提高，敵方將軍擊殺給的聲望降低。',
+    '崇拜後到奧特蘭克山脈戰場入口附近找軍需官，用金幣購買。聯盟找 Thanthaldis Snowgleam，部落找 Jekyll Flandring。實付金額以商人視窗為準。'
   ];
   const sevenChest = [
     '黑石深淵走深層路線，過弗萊拉斯大使及鑄造廠後進七賢房。向杜姆雷爾（Doom’rel）發起挑戰。',
@@ -21,13 +23,15 @@
     '到厄運之槌東區擊敗蕾瑟塔蒂絲並拾取她的網，再回原接任務的 NPC 選獎勵。'
   ];
   const routes = {
-    'unstoppable-force': {steps:avVendor},
-    'lifegiver': {steps:avVendor},
+    'howling-idol': {routeUrl:wowhead + 'item=272427'},
+    'unstoppable-force': {routeUrl:sources.alterac, steps:avVendor},
+    'lifegiver': {routeUrl:sources.alterac, steps:avVendor},
     'ice-barbed-spear': {
       routeUrl:wowhead + 'item=19106',
       steps:[
         '58 級起，先在奧特蘭克山谷入口接奧特蘭克之戰前置。聯盟找 Prospector Stonehewer，部落找 Voggah Deathgrip。',
-        '贏一場奧特蘭克山谷並交前置，再接雷矛英雄（聯盟）或霜狼英雄（部落）。若入口 NPC 沒提供後續，到戰場內己方將軍房查看。',
+        avQueue,
+        '跟隊擊敗敵方將軍（聯盟打德雷克塔爾，部落打范達爾），交前置後接雷矛英雄（聯盟）或霜狼英雄（部落）。若入口 NPC 沒提供後續，到戰場內己方將軍房查看。',
         '從英雄任務的武器獎勵中選冰刺長矛。'
       ]
     },
@@ -109,7 +113,7 @@
     Object.assign(item, {name:details.name, original:details.english, ...routes[item.id]});
     item.itemUrl = wowhead + `item=${details.id}`;
     if (item.price) {
-      item.routeUrl = sources.coins;
+      item.routeUrl ||= sources.coins;
       item.steps = [`存夠 ${item.price} 枚真幣後，到荊棘谷藏寶海灣（28.4, 75.8）找 Pix Xizzix，開商人視窗確認品項與價格再兌換。`];
     }
   }

@@ -1,10 +1,11 @@
 (() => {
   'use strict';
-  const {gear, tokens, comparisonGear} = window.WOW_DATA;
+  const {gear, tokens, comparisonGear, soloGear} = window.WOW_DATA;
   const {pieces, stages, upgrades} = window.WOW_SET;
   const ranks = window.WOW_RANKINGS;
   const {item:itemButton, route:routeButton} = window.WOW_POPUP;
-  const items = new Map([...gear, ...tokens, ...upgrades, ...comparisonGear].map(item => [item.id, item]));
+  const items = new Map([...gear, ...tokens, ...upgrades, ...comparisonGear, ...soloGear].map(item => [item.id, item]));
+  const soloIds = new Set(window.WOW_SOLO_ROUTES.map(route => route.id));
   const storageKey = 'wowforever-druid-progress-v1';
   const $ = id => document.getElementById(id);
   let spec = new URLSearchParams(location.search).get('spec') === 'resto' ? 'resto' : 'feral';
@@ -93,11 +94,12 @@
         <header><h2>${safe(group.slot)}</h2><small>${group.visible.length} 件</small></header>
         <div class="rank-rows">${group.visible.map(([id,rank,note]) => {
           const item = items.get(id);
-          const label = rank === 1 ? '首選' : typeof rank === 'number' ? `第 ${rank} 選` : rank;
-          return `<article class="rank-row ${isOwned(item,state) ? 'is-owned' : ''}">
-            <div class="rank-position ${rank === 1 || rank === '四件目標' ? 'first' : ''}">${safe(label)}</div>
+          const label = window.WOW_RANK_LABEL(rank);
+          return `<article id="item-${id}" class="rank-row ${isOwned(item,state) ? 'is-owned' : ''}">
+            <div class="rank-position ${rank === 1 || rank === '四件目標' || rank === '攻略 BiS' ? 'first' : ''}">${safe(label)}</div>
             <div class="rank-item">${itemButton(item)}<small>${safe(item.original)}</small>
-              <p>${safe(note)}</p><div class="rank-source">${safe(item.source || `${item.price} 真幣兌換`)}</div>${routeButton(item)}</div>
+              <p>${safe(note)}</p><div class="rank-source">${safe(item.source || `${item.price} 真幣兌換`)}</div>${routeButton(item)}
+              ${soloIds.has(id) ? `<a class="evidence route-crosslink" href="solo.html?spec=${spec}#route-${id}">單人取得路線</a>` : ''}</div>
             ${checkbox(item,state)}
           </article>`;
         }).join('')}</div>
@@ -130,4 +132,7 @@
   addEventListener('storage', event => { if (event.key === storageKey) render(); });
   render();
   openSetFromLink();
+  if (location.hash.startsWith('#item-')) {
+    requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+  }
 })();

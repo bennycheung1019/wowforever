@@ -23,8 +23,8 @@ console.log(`通過：${gear.length} 件裝備、${tokens.length} 件兌換品�
 const details = context.window.WOW_ITEM_DETAILS;
 const rankings = context.window.WOW_RANKINGS;
 const {pieces, upgrades} = context.window.WOW_SET;
-const rankedItems = [...gear, ...tokens, ...upgrades, ...comparisonGear];
-const allItems = [...rankedItems, ...soloGear];
+const allItems = [...gear, ...tokens, ...upgrades, ...comparisonGear, ...soloGear];
+const itemsById = new Map(allItems.map(item => [item.id,item]));
 assert.equal(Object.keys(details).length, allItems.length, '物品提示數量不符');
 assert.equal(new Set(Object.values(details).map(item => item.id)).size, allItems.length);
 for (const item of allItems) {
@@ -39,18 +39,32 @@ assert.equal(details['wildheart-vest'].id, 16706, '野性之心外衣 ID');
 for (const spec of ['feral','resto']) {
   const ranked = rankings[spec].flatMap(group => group.items.map(([id]) => id));
   assert.equal(new Set(ranked).size, ranked.length, `${spec} 排序有重複物品`);
-  for (const item of rankedItems.filter(item => item.spec === spec)) assert.ok(ranked.includes(item.id), `${spec} 缺少比較：${item.id}`);
-  for (const id of ranked) assert.ok(allItems.some(item => item.id === id), `排序物品無效：${id}`);
+  for (const item of allItems.filter(item => item.spec === spec)) assert.ok(ranked.includes(item.id), `${spec} 缺少比較：${item.id}`);
+  const slots = rankings[spec].map(group => group.slot).join('、');
+  assert.equal(slots, context.window.WOW_SLOT_ORDER.filter(slot => rankings[spec].some(group => group.slot === slot)).join('、'), `${spec} 部位順序錯誤`);
+  assert.equal(rankings[spec][0].slot, '頭部');
+  assert.equal(rankings[spec].at(-1).slot, '神像');
+  for (const group of rankings[spec]) {
+    for (const [id] of group.items) assert.equal(itemsById.get(id)?.slot, group.slot, `排序物品部位錯誤：${id}`);
+  }
 }
 for (const [id,dungeon,method] of [
   ['grand-crusader-hammer','strath','需求'], ['hammer-grace','brd','寶箱'],
-  ['lorespinner','dm','任務'], ['bonecrusher','dm','任務']
+  ['lorespinner','dm','任務'], ['bonecrusher','dm','任務'], ['idol-ferocity','brd','需求']
 ]) {
   const item = gear.find(row => row.id === id);
   assert.ok(item?.dungeon === dungeon && item.method === method, `副本武器路線錯誤：${id}`);
 }
 for (const route of context.window.WOW_SOLO_ROUTES) {
-  const item = allItems.find(item => item.id === route.id);
+  const item = itemsById.get(route.id);
   assert.ok(item && (route.steps || item.steps)?.length, `單人路線缺少步驟：${route.id}`);
+  for (const spec of route.specs || [item.spec]) {
+    assert.ok(rankings[spec].some(group => group.items.some(([id,rank]) => id === route.id && rank)), `單人路線缺少指南排名：${spec}/${route.id}`);
+  }
+}
+assert.equal(rankings.feral.find(group => group.slot === '神像').items[0][0], 'idol-dream');
+for (const id of ['unstoppable-force','ice-barbed-spear','lifegiver']) {
+  assert.ok(context.window.WOW_SOLO_ROUTES.some(route => route.id === id && route.group === 'pvp'));
+  assert.ok(itemsById.get(id).steps.some(step => step.includes('獨自')));
 }
 console.log('通過：全部物品繁中屬性、特殊步驟、套裝版本和排名資料。');

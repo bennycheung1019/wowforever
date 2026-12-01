@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const { gear, dungeons, tokens, sources } = window.WOW_DATA;
+  const itemIds = window.WOW_ITEM_IDS;
   const STORAGE_KEY = 'wowforever-druid-progress-v1';
   const allGearIds = new Set(gear.map(item => item.id));
   const allTokenIds = new Set(tokens.map(item => item.id));
@@ -30,7 +31,12 @@
   function setStatus(message) { $('status').textContent = message; }
   function escapeHtml(value) { return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
   function specLabel(spec) { return spec === 'feral' ? '貓德' : '恢復德'; }
-  function priorityLabel(priority) { return ({high:'優先',medium:'順路',set:'套裝素材'})[priority]; }
+  function priorityLabel(priority) { return ({high:'主刷目標',medium:'替代選擇',set:'套裝前置'})[priority]; }
+  function refreshItemLinks() {
+    if (window.WH?.Tooltips?.refreshLinks) window.WH.Tooltips.refreshLinks();
+    else if (window.$WowheadPower?.refreshLinks) window.$WowheadPower.refreshLinks();
+  }
+  function itemLink(item) { const name = escapeHtml(item.name); const id = itemIds[item.id]; return id ? `<a class="wow-item" href="https://www.wowhead.com/forever/item=${id}" target="_blank" rel="noopener noreferrer" title="查看 Forever 物品屬性：${name}">${name}</a>` : name; }
   function toggle(arrayName, id) { state[arrayName] = state[arrayName].includes(id) ? state[arrayName].filter(value => value !== id) : [...state[arrayName], id]; save(); render(); }
 
   function renderNav() {
@@ -55,8 +61,9 @@
     $('gearBody').innerHTML = items.map(item => {
       const owned = state.owned.includes(item.id);
       const name = escapeHtml(item.name);
-      return `<tr class="${owned ? 'owned' : ''}"><td data-label="取得"><label class="own-check"><input type="checkbox" data-gear="${item.id}" ${owned ? 'checked' : ''} aria-label="${owned ? '取消已取得' : '標記已取得'}：${name}"><span aria-hidden="true"></span></label></td><td data-label="裝備"><div class="item-name">${name}</div>${item.original ? `<div class="item-original">${escapeHtml(item.original)}</div>` : '<div class="item-original">原文名 · 台服譯名待核</div>'}<div class="mobile-slot">${escapeHtml(item.slot)}</div></td><td data-label="專精"><span class="spec-tag ${item.spec}">${specLabel(item.spec)}</span></td><td data-label="來源"><span class="source-name">${escapeHtml(item.source)}</span><span class="source-extra">${escapeHtml(dungeons.find(d => d.id === item.dungeon).name)} · ${escapeHtml(item.method)}</span>${item.note ? `<span class="item-note">${escapeHtml(item.note)}</span>` : ''}</td><td data-label="優先"><span class="priority ${item.priority}">${priorityLabel(item.priority)}</span></td><td data-label="資料"><a class="evidence" href="${sources[item.ref]}" target="_blank" rel="noopener noreferrer">Forever 攻略 ↗</a>${item.certainty === 'check' ? '<span class="uncertain">來源待核</span>' : ''}${!item.original ? '<span class="uncertain">譯名待核</span>' : ''}</td></tr>`;
+      return `<tr class="${owned ? 'owned' : ''}"><td data-label="取得"><label class="own-check"><input type="checkbox" data-gear="${item.id}" ${owned ? 'checked' : ''} aria-label="${owned ? '取消已取得' : '標記已取得'}：${name}"><span aria-hidden="true"></span></label></td><td data-label="裝備"><div class="item-name">${itemLink(item)}</div>${item.original ? `<div class="item-original">${escapeHtml(item.original)}</div>` : '<div class="item-original">原文名 · 台服譯名待核</div>'}<div class="mobile-slot">${escapeHtml(item.slot)}</div></td><td data-label="專精"><span class="spec-tag ${item.spec}">${specLabel(item.spec)}</span></td><td data-label="來源"><span class="source-name">${escapeHtml(item.source)}</span><span class="source-extra">${escapeHtml(dungeons.find(d => d.id === item.dungeon).name)} · ${escapeHtml(item.method)}</span>${item.note ? `<span class="item-note">${escapeHtml(item.note)}</span>` : ''}</td><td data-label="優先"><span class="priority ${item.priority}">${priorityLabel(item.priority)}</span></td><td data-label="資料"><a class="evidence" href="${sources[item.ref]}" target="_blank" rel="noopener noreferrer">Forever 攻略 ↗</a>${item.certainty === 'check' ? '<span class="uncertain">來源待核</span>' : ''}${!item.original ? '<span class="uncertain">譯名待核</span>' : ''}</td></tr>`;
     }).join('');
+    refreshItemLinks();
   }
   function renderTokens() {
     $('coinHeld').value = state.coinHeld;
@@ -69,8 +76,9 @@
     $('tokenList').innerHTML = tokens.map((item,index) => {
       const selected = state.selected.includes(item.id);
       const purchased = state.purchased.includes(item.id);
-      return `<div class="token-row ${purchased ? 'purchased' : ''}"><div class="token-order">${String(index+1).padStart(2,'0')}</div><div class="token-item"><strong>${escapeHtml(item.name)}</strong>${item.original ? `<small>${escapeHtml(item.original)}</small>` : '<small>原文名 · 譯名待核</small>'}<div class="token-meta">${specLabel(item.spec)} · ${escapeHtml(item.slot)} · <a href="${sources[item.ref]}" target="_blank" rel="noopener noreferrer">Forever 攻略 ↗</a></div></div><div class="token-price"><strong>${item.price}</strong><small>真幣</small></div><label class="token-control"><input type="checkbox" data-select="${item.id}" ${selected ? 'checked' : ''}><span>納入目標</span></label><label class="token-control"><input type="checkbox" data-purchased="${item.id}" ${purchased ? 'checked' : ''}><span>已兌換</span></label></div>`;
+      return `<div class="token-row ${purchased ? 'purchased' : ''}"><div class="token-order">${String(index+1).padStart(2,'0')}</div><div class="token-item"><strong>${itemLink(item)}</strong>${item.original ? `<small>${escapeHtml(item.original)}</small>` : '<small>原文名 · 譯名待核</small>'}<div class="token-meta">${specLabel(item.spec)} · ${escapeHtml(item.slot)} · <a href="${sources[item.ref]}" target="_blank" rel="noopener noreferrer">Forever 攻略 ↗</a></div></div><div class="token-price"><strong>${item.price}</strong><small>真幣</small></div><label class="token-control"><input type="checkbox" data-select="${item.id}" ${selected ? 'checked' : ''}><span>納入目標</span></label><label class="token-control"><input type="checkbox" data-purchased="${item.id}" ${purchased ? 'checked' : ''}><span>已兌換</span></label></div>`;
     }).join('');
+    refreshItemLinks();
   }
   function renderProgress() {
     $('gearProgress').textContent = `${state.owned.length} / ${gear.length}`;
@@ -112,5 +120,6 @@
     } catch (error) { setStatus(error.message || '無法讀取備份。'); }
     finally { event.target.value = ''; }
   });
+  window.addEventListener('load', refreshItemLinks);
   render();
 })();

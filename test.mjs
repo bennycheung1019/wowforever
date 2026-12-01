@@ -18,3 +18,16 @@ assert.equal(gear.find(item => item.id === 'devout-skirt').dungeon, 'strath');
 assert.match(gear.find(item => item.id === 'bleak-howler').source, /基茲魯爾/);
 assert.equal(tokens.filter(item => item.recommended && item.spec === 'resto').reduce((sum,item) => sum + item.price, 0), 250);
 console.log(`通過：${gear.length} 件裝備、${tokens.length} 件兌換品及來源欄位檢查。`);
+vm.runInNewContext(readFileSync(new URL('./rankings.js', import.meta.url), 'utf8'), context);
+const ids = context.window.WOW_ITEM_IDS;
+const rankings = context.window.WOW_RANKINGS;
+const allItems = [...gear, ...tokens];
+assert.equal(Object.keys(ids).length, allItems.length, '物品連結數量不符');
+for (const item of allItems) assert.ok(Number.isSafeInteger(ids[item.id]) && ids[item.id] > 0, `缺少 Forever 物品 ID：${item.id}`);
+for (const spec of ['feral','resto']) {
+  const ranked = rankings[spec].flatMap(group => group.items.map(([id,rank]) => ({id,rank,slot:group.slot})));
+  assert.equal(new Set(ranked.map(row => row.id)).size, ranked.length, `${spec} 排序有重複物品`);
+  for (const item of allItems.filter(item => item.spec === spec)) assert.ok(ranked.some(row => row.id === item.id), `${spec} 缺少比較：${item.id}`);
+  for (const row of ranked) assert.ok(allItems.some(item => item.id === row.id) && Number.isSafeInteger(row.rank), `排序物品無效：${row.id}`);
+}
+console.log('通過：物品提示框連結與雙專精部位比較資料。');

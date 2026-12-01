@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101914">
+  <meta name="description" content="WoW Forever 60 級德魯伊單人刷裝、野外任務、製作及活動路線。">
+  <title>單人刷裝｜WoW Forever 德魯伊</title>
+  <link rel="stylesheet" href="styles.css?v=solo-1">
+  <script src="data.js?v=solo-1" defer></script>
+  <script src="item-details.js?v=solo-1" defer></script>
+  <script src="sets.js?v=solo-1" defer></script>
+  <script src="solo-data.js?v=solo-1" defer></script>
+  <script src="acquisition.js?v=solo-1" defer></script>
+  <script src="item-popup.js?v=solo-1" defer></script>
+  <script src="solo.js?v=solo-1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至單人刷裝</a>
+  <nav class="page-tabs" aria-label="裝備手冊分頁">
+    <a href="index.html">副本 Need 清單</a>
+    <a href="compare.html">裝備選擇指南</a>
+    <a href="solo.html" aria-current="page">單人刷裝</a>
+  </nav>
+  <main id="main" class="main solo-main">
+    <header class="topbar">
+      <div class="eyebrow">WOW FOREVER <span>/</span> 台服 Lv60</div>
+      <div class="topbar-right"><span class="live-dot"></span> 共用收集進度</div>
+    </header>
+    <section class="compare-hero solo-hero" aria-labelledby="soloTitle">
+      <div class="kicker">貓德 DPS × 恢復德</div>
+      <h1 id="soloTitle">單人刷裝</h1>
+      <p>按專精找今天能做的事。可直接去野外收材料、做活動交件，或到主城查可交易裝備。精英任務另有難度標示。</p>
+    </section>
+    <div class="filters solo-filters">
+      <label>專精
+        <select id="soloSpec">
+          <option value="all">全部專精</option>
+          <option value="feral">貓德 DPS</option>
+          <option value="resto">恢復德</option>
+        </select>
+      </label>
+      <label>取得方式
+        <select id="soloMethod">
+          <option value="all">全部方式</option>
+          <option value="event">野外材料與活動</option>
+          <option value="craft">刷材料與製作</option>
+          <option value="market">拍賣場與單人準備</option>
+          <option value="elite">可試單刷的精英任務</option>
+        </select>
+      </label>
+      <label class="check-filter"><input id="soloMissing" type="checkbox"> 只看未取得</label>
+      <span id="soloCount" class="heading-count" role="status"></span>
+    </div>
+    <div id="soloGrid" class="solo-grid"></div>
+    <p id="soloEmpty" class="empty" hidden>沒有符合條件的單人路線。試試調整篩選。</p>
+    <footer>非官方個人清單 · WoW Forever 德魯伊裝備手冊</footer>
+  </main>
+</body>
+</html>

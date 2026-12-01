@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const {gear, tokens, comparisonGear, sources} = window.WOW_DATA;
+  const {gear, tokens, comparisonGear, soloGear, sources} = window.WOW_DATA;
   const {upgrades} = window.WOW_SET;
   const wowhead = 'https://www.wowhead.com/forever/';
   const kirtonos = [
@@ -38,6 +38,9 @@
         '清掉守護水晶塔的小怪，擊敗伊莫塔爾和托塞德林王子，回辛德拉古靈交任務。',
         '接「辛德拉的寶藏」，在厄運西圖書館開辛德拉的寶藏，選折骨者。'
       ]
+    },
+    'grand-crusader-hammer': {
+      steps:['走斯坦索姆正門的血色十字軍路線，打血色區尾王達索漢。打到他變成巴納札爾後完成戰鬥，查看首領戰利品。']
     },
     'lorespinner': {routeUrl:wowhead + 'item=18491', steps:letHersWeb},
     'hammer-grace': {routeUrl:wowhead + 'object=169243', steps:sevenChest},
@@ -101,7 +104,7 @@
       steps:['在通靈學院打血骨傀儡拿觀察室鑰匙，進觀察室找維克圖斯。','若隊友有「黎明先鋒」（Dawn’s Gambit）的任務道具，可在觀察室內使用，再清場擊敗維克圖斯。披風列為首領掉落，任務本身是另一項獎勵。']
     }
   };
-  for (const item of [...gear, ...tokens, ...upgrades, ...comparisonGear]) {
+  for (const item of [...gear, ...tokens, ...upgrades, ...comparisonGear, ...soloGear]) {
     const details = window.WOW_ITEM_DETAILS[item.id];
     Object.assign(item, {name:details.name, original:details.english, ...routes[item.id]});
     item.itemUrl = wowhead + `item=${details.id}`;

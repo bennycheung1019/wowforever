@@ -3,10 +3,10 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const context = { window: {} };
-for (const file of ['data.js','item-details.js','sets.js','acquisition.js','rankings.js']) {
+for (const file of ['data.js','item-details.js','sets.js','solo-data.js','acquisition.js','rankings.js']) {
   vm.runInNewContext(readFileSync(new URL(file, import.meta.url), 'utf8'), context);
 }
-const { gear, tokens, comparisonGear, dungeons, sources } = context.window.WOW_DATA;
+const { gear, tokens, comparisonGear, soloGear, dungeons, sources } = context.window.WOW_DATA;
 assert.equal(new Set(gear.map(item => item.id)).size, gear.length, '裝備 ID 重複');
 assert.equal(new Set(tokens.map(item => item.id)).size, tokens.length, '代幣 ID 重複');
 for (const item of gear) {
@@ -23,7 +23,8 @@ console.log(`通過：${gear.length} 件裝備、${tokens.length} 件兌換品�
 const details = context.window.WOW_ITEM_DETAILS;
 const rankings = context.window.WOW_RANKINGS;
 const {pieces, upgrades} = context.window.WOW_SET;
-const allItems = [...gear, ...tokens, ...upgrades, ...comparisonGear];
+const rankedItems = [...gear, ...tokens, ...upgrades, ...comparisonGear];
+const allItems = [...rankedItems, ...soloGear];
 assert.equal(Object.keys(details).length, allItems.length, '物品提示數量不符');
 assert.equal(new Set(Object.values(details).map(item => item.id)).size, allItems.length);
 for (const item of allItems) {
@@ -38,7 +39,18 @@ assert.equal(details['wildheart-vest'].id, 16706, '野性之心外衣 ID');
 for (const spec of ['feral','resto']) {
   const ranked = rankings[spec].flatMap(group => group.items.map(([id]) => id));
   assert.equal(new Set(ranked).size, ranked.length, `${spec} 排序有重複物品`);
-  for (const item of allItems.filter(item => item.spec === spec)) assert.ok(ranked.includes(item.id), `${spec} 缺少比較：${item.id}`);
+  for (const item of rankedItems.filter(item => item.spec === spec)) assert.ok(ranked.includes(item.id), `${spec} 缺少比較：${item.id}`);
   for (const id of ranked) assert.ok(allItems.some(item => item.id === id), `排序物品無效：${id}`);
+}
+for (const [id,dungeon,method] of [
+  ['grand-crusader-hammer','strath','需求'], ['hammer-grace','brd','寶箱'],
+  ['lorespinner','dm','任務'], ['bonecrusher','dm','任務']
+]) {
+  const item = gear.find(row => row.id === id);
+  assert.ok(item?.dungeon === dungeon && item.method === method, `副本武器路線錯誤：${id}`);
+}
+for (const route of context.window.WOW_SOLO_ROUTES) {
+  const item = allItems.find(item => item.id === route.id);
+  assert.ok(item && (route.steps || item.steps)?.length, `單人路線缺少步驟：${route.id}`);
 }
 console.log('通過：全部物品繁中屬性、特殊步驟、套裝版本和排名資料。');

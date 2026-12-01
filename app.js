@@ -1,10 +1,10 @@
 (() => {
   'use strict';
-  const { gear, dungeons, tokens, comparisonGear } = window.WOW_DATA;
+  const { gear, dungeons, tokens, comparisonGear, soloGear } = window.WOW_DATA;
   const {item:itemLink, route:routeLink} = window.WOW_POPUP;
   const matchesDungeon = (item, id) => (item.dungeons || [item.dungeon]).includes(id);
   const STORAGE_KEY = 'wowforever-druid-progress-v1';
-  const allGearIds = new Set([...gear, ...window.WOW_SET.upgrades, ...comparisonGear].map(item => item.id));
+  const allGearIds = new Set([...gear, ...window.WOW_SET.upgrades, ...comparisonGear, ...soloGear].map(item => item.id));
   const allTokenIds = new Set(tokens.map(item => item.id));
   const defaults = () => ({ version: 1, owned: [], purchased: [], selected: tokens.filter(item => item.recommended).map(item => item.id), coinHeld: 0 });
   let state = load();
@@ -33,6 +33,16 @@
   function escapeHtml(value) { return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
   function specLabel(spec) { return spec === 'feral' ? '貓德' : '恢復德'; }
   function priorityLabel(priority) { return ({high:'主刷目標',medium:'替代選擇',set:'套裝前置'})[priority]; }
+  const needMethods = {
+    '需求':'可 Need',
+    '區域掉落':'副本掉落可 Need',
+    '特殊召喚':'召喚後掉落可 Need',
+    '掉落／召喚寶箱':'首領掉落可 Need／召喚寶箱'
+  };
+  const weaponSlots = new Set(['主手','副手','雙手武器']);
+  function lootLabel(item) {
+    return needMethods[item.method] || (item.method === '寶箱' ? '開箱／隊伍分配' : '交任務領取');
+  }
   function toggle(arrayName, id) { state[arrayName] = state[arrayName].includes(id) ? state[arrayName].filter(value => value !== id) : [...state[arrayName], id]; save(); render(); }
 
   function renderNav() {
@@ -46,6 +56,8 @@
     return gear.filter(item => (dungeon === 'all' || matchesDungeon(item, dungeon))
       && (spec === 'all' || item.spec === spec)
       && (priority === 'all' || item.priority === priority)
+      && ($('gearType').value !== 'weapon' || weaponSlots.has(item.slot))
+      && (!$('needOnly').checked || Boolean(needMethods[item.method]))
       && (!$('hideOwned').checked || !state.owned.includes(item.id))
       && (!query || [item.name,item.original,item.slot,item.source,specLabel(item.spec),...dungeons.filter(d => matchesDungeon(item,d.id)).map(d => d.name)].filter(Boolean).join(' ').toLocaleLowerCase().includes(query)));
   }
@@ -57,7 +69,7 @@
     $('gearBody').innerHTML = items.map(item => {
       const owned = state.owned.includes(item.id);
       const name = escapeHtml(item.name);
-      return `<tr class="${owned ? 'owned' : ''}"><td data-label="取得"><label class="own-check"><input type="checkbox" data-gear="${item.id}" ${owned ? 'checked' : ''} aria-label="${owned ? '取消已取得' : '標記已取得'}：${name}"><span aria-hidden="true"></span></label></td><td data-label="裝備"><div class="item-name">${itemLink(item)}</div>${item.original ? `<div class="item-original">${escapeHtml(item.original)}</div>` : '<div class="item-original">原文名 · 台服譯名待核</div>'}<div class="mobile-slot">${escapeHtml(item.slot)}</div></td><td data-label="專精"><span class="spec-tag ${item.spec}">${specLabel(item.spec)}</span></td><td data-label="來源"><span class="source-name">${escapeHtml(item.source)}</span><span class="source-extra">${escapeHtml(dungeons.filter(d => matchesDungeon(item,d.id)).map(d => d.name).join("／"))} · ${escapeHtml(item.method)}</span>${routeLink(item)}${item.note ? `<span class="item-note">${escapeHtml(item.note)}</span>` : ''}</td><td data-label="優先"><span class="priority ${item.priority}">${priorityLabel(item.priority)}</span></td><td data-label="資料"><a class="evidence" href="${item.routeUrl || item.itemUrl}" target="_blank" rel="noopener noreferrer">Forever 來源 ↗</a>${item.certainty === 'check' ? '<span class="uncertain">來源待核</span>' : ''}</td></tr>`;
+      return `<tr class="${owned ? 'owned' : ''}"><td data-label="取得"><label class="own-check"><input type="checkbox" data-gear="${item.id}" ${owned ? 'checked' : ''} aria-label="${owned ? '取消已取得' : '標記已取得'}：${name}"><span aria-hidden="true"></span></label></td><td data-label="裝備"><div class="item-name">${itemLink(item)}</div>${item.original ? `<div class="item-original">${escapeHtml(item.original)}</div>` : '<div class="item-original">原文名 · 台服譯名待核</div>'}<div class="mobile-slot">${escapeHtml(item.slot)}</div></td><td data-label="專精"><span class="spec-tag ${item.spec}">${specLabel(item.spec)}</span></td><td data-label="來源"><span class="source-name">${escapeHtml(item.source)}</span><span class="source-extra">${escapeHtml(dungeons.filter(d => matchesDungeon(item,d.id)).map(d => d.name).join("／"))}</span><span class="loot-tag ${needMethods[item.method] ? 'loot-need' : 'loot-action'}">${escapeHtml(lootLabel(item))}</span>${routeLink(item)}${item.note ? `<span class="item-note">${escapeHtml(item.note)}</span>` : ''}</td><td data-label="優先"><span class="priority ${item.priority}">${priorityLabel(item.priority)}</span></td><td data-label="資料"><a class="evidence" href="${item.routeUrl || item.itemUrl}" target="_blank" rel="noopener noreferrer">Forever 來源 ↗</a>${item.certainty === 'check' ? '<span class="uncertain">來源待核</span>' : ''}</td></tr>`;
     }).join('');
   }
   function renderTokens() {
@@ -87,7 +99,7 @@
   $('dungeonNav').addEventListener('click', event => { const button = event.target.closest('[data-dungeon]'); if (button) { dungeon = button.dataset.dungeon; render(); document.querySelector('.gear-panel').scrollIntoView({behavior:'smooth',block:'start'}); } });
   $('gearBody').addEventListener('change', event => { if (event.target.dataset.gear) toggle('owned', event.target.dataset.gear); });
   $('tokenList').addEventListener('change', event => { if (event.target.dataset.select) toggle('selected', event.target.dataset.select); if (event.target.dataset.purchased) toggle('purchased', event.target.dataset.purchased); });
-  for (const id of ['search','specFilter','priorityFilter','hideOwned']) $(id).addEventListener(id === 'search' ? 'input' : 'change', renderGear);
+  for (const id of ['search','specFilter','priorityFilter','gearType','needOnly','hideOwned']) $(id).addEventListener(id === 'search' ? 'input' : 'change', renderGear);
   $('coinHeld').addEventListener('input', event => {
     const value = Number(event.target.value);
     state.coinHeld = Number.isSafeInteger(value) && value >= 0 ? value : 0;
@@ -97,7 +109,7 @@
     $('coinGap').textContent = gap;
     $('coinRemaining').textContent = gap;
   });
-  $('clearFilters').addEventListener('click', () => { $('search').value = ''; $('specFilter').value = 'all'; $('priorityFilter').value = 'all'; $('hideOwned').checked = false; dungeon = 'all'; render(); });
+  $('clearFilters').addEventListener('click', () => { $('search').value = ''; $('specFilter').value = 'all'; $('priorityFilter').value = 'all'; $('hideOwned').checked = false; $('needOnly').checked = false; $('gearType').value = 'all'; dungeon = 'all'; render(); });
   $('exportBtn').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify({...state, exportedAt:new Date().toISOString()}, null, 2)], {type:'application/json'});
     const url = URL.createObjectURL(blob);
@@ -114,5 +126,8 @@
     } catch (error) { setStatus(error.message || '無法讀取備份。'); }
     finally { event.target.value = ''; }
   });
+  function refreshProgress() { state = load(); render(); }
+  addEventListener('pageshow', event => { if (event.persisted) refreshProgress(); });
+  addEventListener('storage', event => { if (event.key === STORAGE_KEY) refreshProgress(); });
   render();
 })();

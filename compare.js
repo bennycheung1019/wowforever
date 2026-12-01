@@ -126,6 +126,8 @@
     if (location.hash === '#druid-set') $('druid-set').open = true;
   }
   addEventListener('hashchange', openSetFromLink);
+  addEventListener('pageshow', event => { if (event.persisted) render(); });
+  addEventListener('storage', event => { if (event.key === storageKey) render(); });
   render();
   openSetFromLink();
 })();

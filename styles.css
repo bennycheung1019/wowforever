@@ -64,3 +64,41 @@
 .weapon-guide .source-links {margin:10px 0 0}
 .set-home-link + .set-home-link {margin-inline-start:1rem}
 @media (max-width:520px) {.set-home-link + .set-home-link {margin-inline-start:0}}
+
+/* Shared page navigation and solo routes */
+.page-tabs {
+  position:sticky;top:0;z-index:20;min-height:54px;display:flex;align-items:stretch;
+  gap:6px;padding:0 clamp(12px,3vw,34px);background:#14221a;border-bottom:1px solid var(--line)
+}
+.page-tabs a {
+  display:flex;align-items:center;padding:0 16px;border-bottom:3px solid transparent;
+  color:var(--muted);font-size:.92rem;font-weight:700;text-decoration:none
+}
+.page-tabs a:hover,.page-tabs a:focus-visible {color:var(--text);background:#25382a}
+.page-tabs a[aria-current="page"] {border-bottom-color:var(--gold);color:#ffe0a1;background:#263428}
+.sidebar {top:54px;height:calc(100vh - 54px)}
+.gear-panel,.rank-card,.weapon-guide,.set-guide {scroll-margin-top:68px}
+.skip:focus {z-index:60}
+.loot-tag {display:inline-block;margin:.3rem .4rem .05rem 0;padding:.14rem .42rem;border-radius:4px;font-size:.76rem;font-weight:650}
+.loot-need {color:#c3e0ff;background:#223853}
+.loot-action {color:#f5d697;background:#473722}
+.solo-main {max-width:1250px;margin:auto}
+.solo-hero {margin-bottom:18px}
+.solo-filters {align-items:end;border-bottom:1px solid var(--line);padding-bottom:14px}
+.solo-filters .heading-count {margin-left:auto}
+.solo-group {margin:0 0 24px}
+.solo-group h2 {font-size:1.12rem;margin:0 0 10px}
+.solo-cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.solo-card {padding:15px;min-width:0}
+.solo-card header {display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+.solo-card header label {margin-left:auto;grid-column:auto}
+.solo-card h3 {margin:10px 0 3px;font-size:1.04rem}
+.solo-place {margin:0;color:#e6cc96;font-size:.86rem;font-weight:650}
+.solo-card ol {padding-left:1.35rem;margin:10px 0 12px;color:var(--muted);line-height:1.65;font-size:.88rem}
+.solo-card li+li {margin-top:.35rem}
+@media(max-width:780px) {
+  .page-tabs {gap:0;padding:0 7px}
+  .page-tabs a {justify-content:center;text-align:center;padding:0 8px;flex:1;font-size:.83rem}
+  .sidebar {top:auto;height:auto}
+  .solo-cards {grid-template-columns:1fr}
+}

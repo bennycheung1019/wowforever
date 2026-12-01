@@ -16,6 +16,10 @@ window.WOW_DATA = {
   // priority: high=主要目標, medium=順路, set=野性之心 T0 / T0.5 素材.
   // certainty: guide=Forever guide states source, check=prior checklist only; confirm in game.
   gear: [
+    {id:'grand-crusader-hammer',slot:'雙手武器',spec:'resto',source:'斯坦索姆血色區尾王 · 大十字軍達索漢／巴納札爾',method:'需求',dungeon:'strath',priority:'medium',certainty:'guide',ref:'resto'},
+    {id:'hammer-grace',slot:'主手',spec:'resto',source:'黑石深淵 · 七賢之箱',method:'寶箱',dungeon:'brd',priority:'medium',certainty:'guide',ref:'resto'},
+    {id:'lorespinner',slot:'主手',spec:'resto',source:'厄運之槌東區 · 蕾瑟塔蒂絲的網',method:'任務',dungeon:'dm',priority:'medium',certainty:'guide',ref:'resto'},
+    {id:'bonecrusher',slot:'雙手武器',spec:'feral',source:'厄運之槌西區 · 辛德拉的寶藏',method:'任務',dungeon:'dm',priority:'medium',certainty:'guide',ref:'feral'},
     {id:'cape-black-baron',name:'黑爵士的斗篷',original:'Cape of the Black Baron',slot:'披風',spec:'feral',dungeon:'strath',source:'瑞文戴爾男爵 · 亡靈區',priority:'high',method:'需求',certainty:'guide',ref:'feral'},
     {id:'animated-chain',name:'活動鏈甲項鍊',original:'Animated Chain Necklace',slot:'頸部',spec:'resto',dungeon:'strath',source:'吞嚥者拉姆斯登 · 亡靈區',priority:'high',method:'需求',certainty:'guide',ref:'resto'},
     {id:'robes-exalted',name:'尊貴法袍',original:'Robes of the Exalted',slot:'胸部',spec:'resto',dungeon:'strath',source:'瑞文戴爾男爵 · 亡靈區',priority:'medium',method:'需求',certainty:'guide',ref:'resto'},
@@ -43,7 +47,7 @@ window.WOW_DATA = {
     {id:'death-clutch',name:"Death's Clutch",slot:'肩部',spec:'feral',dungeon:'scholo',source:'萊斯・霜語',priority:'medium',method:'需求',certainty:'guide',ref:'feral'},
     {id:'heart-fiend',name:'Heart of the Fiend',slot:'頸部',spec:'resto',dungeon:'scholo',source:'傳令官基爾圖諾斯',priority:'medium',method:'需求',certainty:'guide',ref:'resto'},
     {id:'soulwoven',name:'Soulwoven Drape',slot:'披風',spec:'resto',dungeon:'scholo',source:'維克圖斯',priority:'medium',method:'需求',certainty:'guide',ref:'resto'},
-    {id:'staff-metanoia',name:'Staff of Metanoia',slot:'武器',spec:'resto',dungeon:'scholo',source:'詹迪斯・巴羅夫',priority:'medium',method:'需求',certainty:'guide',ref:'resto'},
+    {id:'staff-metanoia',name:'Staff of Metanoia',slot:'雙手武器',spec:'resto',dungeon:'scholo',source:'詹迪斯・巴羅夫',priority:'medium',method:'需求',certainty:'guide',ref:'resto'},
     {id:'penelope-rose',name:"Penelope's Rose",slot:'副手',spec:'resto',dungeon:'scholo',source:'傳令官基爾圖諾斯',priority:'medium',method:'需求',certainty:'guide',ref:'resto'},
     {id:'warpwood-bracers',name:'Warpwood Bracers',slot:'護腕',spec:'feral',dungeon:'dm',source:'厄運東 · Lethtendris’s Web 任務',priority:'high',method:'任務',certainty:'guide',ref:'feral'},
     {id:'royal-seal',name:'埃雷薩拉斯皇家徽記',original:"Royal Seal of Eldre'Thalas",slot:'飾品',spec:'resto',dungeon:'dm',source:'德魯伊職業書籍任務',priority:'high',method:'任務',certainty:'guide',ref:'resto'},
@@ -56,11 +60,7 @@ window.WOW_DATA = {
   comparisonGear: [
     {id:'unstoppable-force',slot:'雙手武器',spec:'feral',source:'奧特蘭克山谷崇拜 · 陣營軍需官',method:'聲望商人'},
     {id:'ice-barbed-spear',slot:'雙手武器',spec:'feral',source:'奧特蘭克山谷勝場任務獎勵',method:'任務'},
-    {id:'bonecrusher',slot:'雙手武器',spec:'feral',source:'厄運之槌西區 · 辛德拉的寶藏',method:'任務'},
     {id:'lifegiver',slot:'副手',spec:'resto',source:'奧特蘭克山谷崇拜 · 陣營軍需官',method:'聲望商人'},
-    {id:'lorespinner',slot:'主手',spec:'resto',source:'厄運之槌東區 · 蕾瑟塔蒂絲的網',method:'任務'},
-    {id:'hammer-grace',slot:'主手',spec:'resto',source:'黑石深淵 · 七賢之箱',method:'寶箱'},
-    {id:'grand-crusader-hammer',slot:'雙手武器',spec:'resto',source:'斯坦索姆血色區尾王 · 大十字軍達索漢／巴納札爾',method:'需求'},
     {id:'brightwood-staff',slot:'雙手武器',spec:'resto',source:'世界掉落 · 可找拍賣場',method:'世界掉落'}
   ],
   tokens: [

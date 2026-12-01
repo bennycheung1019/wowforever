@@ -77,7 +77,7 @@
 .page-tabs a:hover,.page-tabs a:focus-visible {color:var(--text);background:#25382a}
 .page-tabs a[aria-current="page"] {border-bottom-color:var(--gold);color:#ffe0a1;background:#263428}
 .sidebar {top:54px;height:calc(100vh - 54px)}
-.gear-panel,.rank-card,.rank-row,.weapon-guide,.set-guide,.solo-card {scroll-margin-top:68px}
+.gear-panel,.gear-panel tr,.token-panel,.rank-card,.rank-row,.weapon-guide,.set-guide,.solo-card {scroll-margin-top:68px}
 .skip:focus {z-index:60}
 .loot-tag {display:inline-block;margin:.3rem .4rem .05rem 0;padding:.14rem .42rem;border-radius:4px;font-size:.76rem;font-weight:650}
 .loot-need {color:#c3e0ff;background:#223853}
@@ -85,6 +85,8 @@
 .solo-main {max-width:1250px;margin:auto}
 .solo-hero {margin-bottom:18px}
 .solo-filters {align-items:end;border-bottom:1px solid var(--line);padding-bottom:14px}
+.solo-filters label:first-child {flex:1 1 205px}
+.solo-filters input[type=search] {padding-inline:12px}
 .solo-filters .heading-count {margin-left:auto}
 .solo-group {margin:0 0 24px}
 .solo-group h2 {font-size:1.12rem;margin:0 0 10px}

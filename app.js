@@ -8,7 +8,8 @@
   const allTokenIds = new Set(tokens.map(item => item.id));
   const defaults = () => ({ version: 1, owned: [], purchased: [], selected: tokens.filter(item => item.recommended).map(item => item.id), coinHeld: 0 });
   let state = load();
-  let dungeon = 'all';
+  const requestedDungeon = new URLSearchParams(location.search).get('dungeon');
+  let dungeon = dungeons.some(entry => entry.id === requestedDungeon) ? requestedDungeon : 'all';
   const $ = id => document.getElementById(id);
 
   function cleanState(input) {
@@ -40,8 +41,16 @@
     '掉落／召喚寶箱':'首領掉落可 Need／召喚寶箱'
   };
   const weaponSlots = new Set(['主手','副手','雙手武器']);
+  const routeMethods = {
+    '寶箱':'開箱／隊伍分配',
+    '配方掉落':'副本掉配方 · 取得成品須製作',
+    '副本任務前置':'副本前置 · 完成任務鏈領取',
+    '掉落待核':'掉落來源待核',
+    '任務':'交任務領取',
+    '任務／召喚':'召喚後交任務領取'
+  };
   function lootLabel(item) {
-    return needMethods[item.method] || (item.method === '寶箱' ? '開箱／隊伍分配' : '交任務領取');
+    return needMethods[item.method] || routeMethods[item.method] || item.method;
   }
   function toggle(arrayName, id) { state[arrayName] = state[arrayName].includes(id) ? state[arrayName].filter(value => value !== id) : [...state[arrayName], id]; save(); render(); }
 
@@ -69,7 +78,7 @@
     $('gearBody').innerHTML = items.map(item => {
       const owned = state.owned.includes(item.id);
       const name = escapeHtml(item.name);
-      return `<tr class="${owned ? 'owned' : ''}"><td data-label="取得"><label class="own-check"><input type="checkbox" data-gear="${item.id}" ${owned ? 'checked' : ''} aria-label="${owned ? '取消已取得' : '標記已取得'}：${name}"><span aria-hidden="true"></span></label></td><td data-label="裝備"><div class="item-name">${itemLink(item)}</div>${item.original ? `<div class="item-original">${escapeHtml(item.original)}</div>` : '<div class="item-original">原文名 · 台服譯名待核</div>'}<div class="mobile-slot">${escapeHtml(item.slot)}</div></td><td data-label="專精"><span class="spec-tag ${item.spec}">${specLabel(item.spec)}</span></td><td data-label="來源"><span class="source-name">${escapeHtml(item.source)}</span><span class="source-extra">${escapeHtml(dungeons.filter(d => matchesDungeon(item,d.id)).map(d => d.name).join("／"))}</span><span class="loot-tag ${needMethods[item.method] ? 'loot-need' : 'loot-action'}">${escapeHtml(lootLabel(item))}</span>${routeLink(item)}${item.note ? `<span class="item-note">${escapeHtml(item.note)}</span>` : ''}</td><td data-label="優先"><span class="priority ${item.priority}">${priorityLabel(item.priority)}</span></td><td data-label="資料"><a class="evidence" href="${item.routeUrl || item.itemUrl}" target="_blank" rel="noopener noreferrer">Forever 來源 ↗</a>${item.certainty === 'check' ? '<span class="uncertain">來源待核</span>' : ''}</td></tr>`;
+      return `<tr id="gear-${item.id}" class="${owned ? 'owned' : ''}"><td data-label="取得"><label class="own-check"><input type="checkbox" data-gear="${item.id}" ${owned ? 'checked' : ''} aria-label="${owned ? '取消已取得' : '標記已取得'}：${name}"><span aria-hidden="true"></span></label></td><td data-label="裝備"><div class="item-name">${itemLink(item)}</div>${item.original ? `<div class="item-original">${escapeHtml(item.original)}</div>` : '<div class="item-original">原文名 · 台服譯名待核</div>'}<div class="mobile-slot">${escapeHtml(item.slot)}</div></td><td data-label="專精"><span class="spec-tag ${item.spec}">${specLabel(item.spec)}</span></td><td data-label="來源"><span class="source-name">${escapeHtml(item.source)}</span><span class="source-extra">${escapeHtml(dungeons.filter(d => matchesDungeon(item,d.id)).map(d => d.name).join("／"))}</span><span class="loot-tag ${needMethods[item.method] ? 'loot-need' : 'loot-action'}">${escapeHtml(lootLabel(item))}</span>${routeLink(item)}${item.note ? `<span class="item-note">${escapeHtml(item.note)}</span>` : ''}</td><td data-label="優先"><span class="priority ${item.priority}">${priorityLabel(item.priority)}</span></td><td data-label="資料"><a class="evidence" href="${item.routeUrl || item.itemUrl}" target="_blank" rel="noopener noreferrer">Forever 來源 ↗</a>${item.certainty === 'check' ? '<span class="uncertain">來源待核</span>' : ''}</td></tr>`;
     }).join('');
   }
   function renderTokens() {
@@ -130,4 +139,7 @@
   addEventListener('pageshow', event => { if (event.persisted) refreshProgress(); });
   addEventListener('storage', event => { if (event.key === STORAGE_KEY) refreshProgress(); });
   render();
+  if (location.hash.startsWith('#gear-')) {
+    requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+  }
 })();

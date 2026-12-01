@@ -6,15 +6,15 @@
   <meta name="theme-color" content="#101914">
   <meta name="description" content="WoW Forever 60 級德魯伊單人刷裝、野外任務、製作及活動路線。">
   <title>單人刷裝｜WoW Forever 德魯伊</title>
-  <link rel="stylesheet" href="styles.css?v=rank-4">
-  <script src="data.js?v=rank-4" defer></script>
-  <script src="item-details.js?v=rank-4" defer></script>
-  <script src="sets.js?v=rank-4" defer></script>
-  <script src="solo-data.js?v=rank-4" defer></script>
-  <script src="acquisition.js?v=rank-4" defer></script>
-  <script src="item-popup.js?v=rank-4" defer></script>
-  <script src="rankings.js?v=rank-4" defer></script>
-  <script src="solo.js?v=rank-4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=routes-1">
+  <script src="data.js?v=routes-1" defer></script>
+  <script src="item-details.js?v=routes-1" defer></script>
+  <script src="sets.js?v=routes-1" defer></script>
+  <script src="solo-data.js?v=routes-1" defer></script>
+  <script src="acquisition.js?v=routes-1" defer></script>
+  <script src="item-popup.js?v=routes-1" defer></script>
+  <script src="rankings.js?v=routes-1" defer></script>
+  <script src="solo.js?v=routes-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至單人刷裝</a>
@@ -31,9 +31,10 @@
     <section class="compare-hero solo-hero" aria-labelledby="soloTitle">
       <div class="kicker">貓德 DPS × 恢復德</div>
       <h1 id="soloTitle">單人刷裝</h1>
-      <p>不用先組隊就能開始。可單排戰場、刷野外材料、做任務或找拍賣場成品。每件裝備都顯示同專精的部位排名，點排名可跳到指南比較。</p>
+      <p>想一個人拿裝，可選野外任務、製作或拍賣場。「可單排 PvP」會配對隊友，「精英任務」視裝備而定，「可先單人做前置」到後段要進副本。</p>
     </section>
     <div class="filters solo-filters">
+      <label>搜尋裝備或來源<input id="soloSearch" type="search" placeholder="例如：弗丁印記、海加爾山" autocomplete="off"></label>
       <label>專精
         <select id="soloSpec">
           <option value="all">全部專精</option>
@@ -44,11 +45,13 @@
       <label>取得方式
         <select id="soloMethod">
           <option value="all">全部方式</option>
+          <option value="quest">可單人完成的野外任務</option>
           <option value="pvp">可單排 PvP</option>
           <option value="event">野外材料與活動</option>
           <option value="craft">刷材料與製作</option>
-          <option value="market">拍賣場與單人準備</option>
-          <option value="elite">可試單刷的精英任務</option>
+          <option value="market">拍賣場與交易</option>
+          <option value="elite">精英任務 · 可嘗試單刷</option>
+          <option value="prep">可先單人做前置 · 後續需跑副本</option>
         </select>
       </label>
       <label class="check-filter"><input id="soloMissing" type="checkbox"> 只看未取得</label>

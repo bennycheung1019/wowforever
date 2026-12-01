@@ -7,7 +7,7 @@
   const tigerSuffix = window.WOW_TIGER_SUFFIX;
   const {item:itemButton, route:routeButton} = window.WOW_POPUP;
   const items = new Map([...gear, ...tokens, ...upgrades, ...comparisonGear, ...soloGear].map(item => [item.id, item]));
-  const soloIds = new Set(window.WOW_SOLO_ROUTES.map(route => route.id));
+  const soloRoutes = new Map(window.WOW_SOLO_ROUTES.map(route => [route.id,route]));
   const storageKey = 'wowforever-druid-progress-v1';
   const $ = id => document.getElementById(id);
   let spec = new URLSearchParams(location.search).get('spec') === 'resto' ? 'resto' : 'feral';
@@ -105,11 +105,14 @@
           const item = items.get(id);
           const label = window.WOW_RANK_LABEL(rank);
           const tier = tiers.get(id);
+          const solo = soloRoutes.get(id);
           return `<article id="item-${id}" class="rank-row ${isOwned(item,state) ? 'is-owned' : ''}">
             <div class="rank-position ${rank === 1 || rank === '四件目標' ? 'first' : ''}">${safe(label)}</div>
             <div class="rank-item">${itemButton(item)}<small>${safe(item.original)}${tier && label !== tier ? ` <span class="rank-reference">Wowhead ${safe(tier)}</span>` : ''}</small>
               <p>${safe(note)}</p><div class="rank-source">${safe(item.source || `${item.price} 真幣兌換`)}</div>${routeButton(item)}
-              ${soloIds.has(id) ? `<a class="evidence route-crosslink" href="solo.html?spec=${spec}#route-${id}">單人取得路線</a>` : ''}</div>
+              ${item.dungeon ? `<a class="evidence route-crosslink" href="index.html?dungeon=${item.dungeon}#gear-${id}">查看副本清單</a>` : ''}
+              ${solo ? `<a class="evidence route-crosslink" href="solo.html?spec=${spec}#route-${id}">${solo.group === 'prep' ? '可先單人做的前置' : '單人頁路線'}</a>` : ''}
+              ${item.price ? '<a class="evidence route-crosslink" href="index.html#tokens">查看真幣清單</a>' : ''}</div>
             ${checkbox(item,state)}
           </article>`;
         }).join('')}</div>

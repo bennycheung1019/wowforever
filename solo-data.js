@@ -1,6 +1,5 @@
 (() => {
   'use strict';
-  const {gear, comparisonGear} = window.WOW_DATA;
   const wowhead = 'https://www.wowhead.com/forever/';
   const darkmoonGuide = wowhead + 'guide/darkmoon-faire-event-overview-guide';
   const darkmoonSteps = [
@@ -95,7 +94,17 @@
     }
   ];
   window.WOW_DATA.soloGear = soloGear;
-  const existing = new Map([...gear, ...comparisonGear].map(item => [item.id,item]));
+  const reusableRoutes = {
+    pvp: [
+      'unstoppable-force','ice-barbed-spear','lifegiver','highlanders-leather-shoulders','defilers-leather-shoulders',
+      'cloak-of-the-honor-guard','deathguards-cloak','outriders-leather-pants','sentinels-leather-pants',
+      'protectors-band','legionnaires-band','don-julios-band'
+    ],
+    quest: ['ring-of-natures-cycles','highborne-research-tablet'],
+    craft: ['outlaws-collar','might-of-the-timbermaw','mongoose-boots','legionite-glaive','mystic-mushroom'],
+    market: ['deepfury-bracers','plaguehound-leggings','defias-enforcers-chest'],
+    elite: ['panic-hands','cleansed-vilebranch-medallion','rune-of-the-guard-captain']
+  };
   window.WOW_SOLO_ROUTES = [
     ...soloGear.map(item => ({
       id:item.id,
@@ -103,13 +112,16 @@
       place:item.source
     })),
     {
-      id:'brightwood-staff', group:'market', place:existing.get('brightwood-staff').source,
+      id:'brightwood-staff', group:'market',
       steps:['在主城拍賣場搜尋亮木法杖或 Glowing Brightwood Staff，先比較價格與目前武器。這是稀有裝綁世界掉落，沒有指定刷點。']
     },
     {
       id:'wildheart-bracers', specs:['feral','resto'], group:'market', place:'主城拍賣場 → T0.5 護腕前置',
       steps:['野性之心護腕是裝備綁定，可在主城拍賣場找成品。自己打小怪的路線在通靈學院與斯坦索姆，安排到副本清單。','58 級起接任務。聯盟到鐵爐堡找德莉娜，再去冬泉谷打熊或霜刃豹，收 15 份血液樣本。部落到奧格瑪找莫克瓦爾，再去希利蘇斯打蜘蛛或蠍子，收 15 份毒液樣本。','帶樣本、野性之心護腕和 20 金回去交件，依專精選近戰版或治療版。']
     },
-    ...['unstoppable-force','ice-barbed-spear','lifegiver'].map(id => ({id, group:'pvp', place:existing.get(id).source}))
+    {id:'timbermaw-tunic', group:'craft', place:'拍賣場成品或製皮代工 · 自刷圖樣需進黑喉要塞'},
+    {id:'dawn-armor', group:'craft', place:'拍賣場成品或製皮代工 · 自刷圖樣需進厄運北'},
+    {id:'mark-of-fordring', group:'prep', place:'東瘟疫之地可先接任務 · 中途需進斯坦索姆血色區'},
+    ...Object.entries(reusableRoutes).flatMap(([group, ids]) => ids.map(id => ({id, group})))
   ];
 })();

@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#101914">
   <meta name="description" content="WoW Forever 台服 60 級德魯伊貓德與恢復德副本裝備及代幣清單。">
   <title>德魯伊裝備手冊｜WoW Forever</title>
-  <link rel="stylesheet" href="styles.css?v=rank-4">
-  <script src="data.js?v=rank-4" defer></script>
-  <script src="item-details.js?v=rank-4" defer></script>
-  <script src="sets.js?v=rank-4" defer></script>
-  <script src="solo-data.js?v=rank-4" defer></script>
-  <script src="acquisition.js?v=rank-4" defer></script>
-  <script src="item-popup.js?v=rank-4" defer></script>
-  <script src="app.js?v=rank-4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=routes-1">
+  <script src="data.js?v=routes-1" defer></script>
+  <script src="item-details.js?v=routes-1" defer></script>
+  <script src="sets.js?v=routes-1" defer></script>
+  <script src="solo-data.js?v=routes-1" defer></script>
+  <script src="acquisition.js?v=routes-1" defer></script>
+  <script src="item-popup.js?v=routes-1" defer></script>
+  <script src="app.js?v=routes-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至裝備清單</a>
@@ -52,10 +52,10 @@
       <section class="panel gear-panel" aria-labelledby="gearTitle">
         <div class="section-heading"><div><div class="kicker">副本裝備</div><h2 id="gearTitle">值得留意的 Need 清單</h2><p id="gearSub">副本掉落、任務獎勵及來源狀態逐項列出。</p></div><div class="heading-count" id="visibleCount"></div></div>
         <div class="filters"><label class="search-wrap"><span class="sr-only">搜尋裝備、Boss 或來源</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜尋裝備、Boss 或來源…" autocomplete="off"></label><label>專精<select id="specFilter"><option value="all">全部專精</option><option value="feral">貓德 DPS</option><option value="resto">恢復德</option></select></label><label>刷本用途<select id="priorityFilter"><option value="all">全部用途</option><option value="high">主刷目標</option><option value="medium">替代選擇</option><option value="set">套裝前置</option></select></label><label>裝備類型<select id="gearType"><option value="all">全部裝備</option><option value="weapon">武器與副手</option></select></label><label class="check-filter"><input id="needOnly" type="checkbox"> 只看可 Need</label><label class="check-filter"><input id="hideOwned" type="checkbox"> 只看未取得</label></div>
-        <div class="priority-explain"><strong>刷本用途怎麼看？</strong><span><b>主刷目標</b>：值得專程刷</span><span><b>替代選擇</b>：目前穿的較弱時可 Need</span><span><b>套裝前置</b>：為升級套裝保留</span><a href="compare.html">比較同部位強弱 ›</a></div>
+        <div class="priority-explain"><strong>刷本用途怎麼看？</strong><span><b>主刷目標</b>：值得專程刷</span><span><b>替代選擇</b>：可與現有裝備比較</span><span><b>套裝前置</b>：為升級套裝保留</span><a href="compare.html">比較同部位強弱 ›</a></div>
         <div class="table-scroll"><table><thead><tr><th scope="col">取得</th><th scope="col">裝備 / 部位</th><th scope="col">專精</th><th scope="col">來源 / 步驟</th><th scope="col">刷本用途</th><th scope="col">資料</th></tr></thead><tbody id="gearBody"></tbody></table></div>
         <div id="emptyState" class="empty" hidden>沒有符合條件的裝備。試試清除搜尋或調整篩選。</div>
-        <div class="table-foot"><span>藍標是掉落時可依隊伍規則 Need。箱子按隊伍分配，任務要接好並交件。點「查看步驟」可看流程。</span><button id="clearFilters" type="button">清除篩選</button></div>
+        <div class="table-foot"><span>藍標是裝備掉落時可依隊伍規則 Need。配方、寶箱和任務前置請看各自的取得標示。點「查看步驟」可看流程。</span><button id="clearFilters" type="button">清除篩選</button></div>
       </section>
 
       <section id="tokens" class="panel token-panel" aria-labelledby="tokenTitle"><div class="section-heading"><div><div class="kicker">真幣兌換</div><h2 id="tokenTitle">先比較飾品與戒指</h2><p>先前討論的兌換目標為平靜力場與祝福聖光指環；近期版本曾調整平靜力場屬性，請先看提示框，再決定是否兌換。</p></div><span class="currency-chip">◈ Tarnished Undermine Real</span></div><div class="coin-summary"><label for="coinHeld">目前持有真幣<input id="coinHeld" inputmode="numeric" type="number" min="0" step="1" value="0"></label><div><span>已選目標總價</span><strong id="coinTarget">0</strong></div><div><span>尚需</span><strong id="coinGap">0</strong></div></div><div id="tokenList" class="token-list"></div><p class="token-note">近期版本曾調整平靜力場等物品；本頁的預設兌換目標沿用先前討論，購買前請核對遊戲內屬性。勾選「已兌換」才會從尚需真幣扣除。價格以來源列出的商人價為準；進遊戲購買前仍請核對商人與當前版本。</p></section>

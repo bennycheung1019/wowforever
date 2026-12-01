@@ -61,18 +61,41 @@ assert.equal(context.window.WOW_TIGER_SUFFIX.get('腳部'),'替代 BiS');
 assert.match(itemsById.get('darkmoon-card-blue-dragon').source,/尚未開放/);
 for (const [id,dungeon,method] of [
   ['grand-crusader-hammer','strath','需求'], ['hammer-grace','brd','寶箱'],
-  ['lorespinner','dm','任務'], ['bonecrusher','dm','任務'], ['idol-ferocity','brd','需求']
+  ['lorespinner','dm','任務'], ['bonecrusher','dm','任務'], ['idol-ferocity','brd','需求'],
+  ['mark-of-fordring','strath','副本任務前置'], ['plaguehound-leggings','strath','掉落待核'],
+  ['timbermaw-tunic','blackmaw','配方掉落'], ['behemoth-bones','blackmaw','需求'],
+  ['flamebreak-talisman','blackmaw','需求'], ['dawn-armor','dm','配方掉落'],
+  ['molten-heart-of-the-mountain','ubrs','配方掉落'], ['defias-enforcers-chest','alcaz','區域掉落'],
+  ['bolts-charged-eyeball','shapers','需求'], ['beastslayers-trident','shapers','任務'],
+  ['sandstalker-ankleguards','zf','需求']
 ]) {
   const item = gear.find(row => row.id === id);
-  assert.ok(item?.dungeon === dungeon && item.method === method, `副本武器路線錯誤：${id}`);
+  assert.ok(item?.dungeon === dungeon && item.method === method, `副本裝備路線錯誤：${id}`);
 }
-for (const route of context.window.WOW_SOLO_ROUTES) {
+const soloRoutes = context.window.WOW_SOLO_ROUTES;
+const soloById = new Map(soloRoutes.map(route => [route.id,route]));
+assert.equal(soloById.size, soloRoutes.length, '單人路線重複');
+for (const route of soloRoutes) {
   const item = itemsById.get(route.id);
   assert.ok(item && (route.steps || item.steps)?.length, `單人路線缺少步驟：${route.id}`);
   for (const spec of route.specs || [item.spec]) {
     assert.ok(rankings[spec].some(group => group.items.some(([id,rank]) => id === route.id && rank)), `單人路線缺少指南排名：${spec}/${route.id}`);
   }
 }
+const addedGear = allItems.filter(item => item.guideNote);
+assert.equal(addedGear.length, 38);
+assert.equal(addedGear.filter(item => item.dungeon).length, 14);
+assert.equal(addedGear.filter(item => soloById.has(item.id)).length, 25);
+for (const item of addedGear) {
+  assert.ok(item.dungeon || soloById.has(item.id) || item.price || item.source.includes('尚未開放'), `缺少取得路線：${item.id}`);
+}
+assert.equal(soloById.get('mark-of-fordring')?.group,'prep');
+assert.ok(itemsById.get('mark-of-fordring').steps.some(step => step.includes('5848')));
+assert.equal(soloById.get('ring-of-natures-cycles')?.group,'quest');
+assert.ok(itemsById.get('ring-of-natures-cycles').steps.some(step => step.includes('使用任務給的法杖')));
+assert.equal(soloById.get('rune-of-the-guard-captain')?.group,'elite');
+assert.equal(soloById.get('don-julios-band')?.group,'pvp');
+assert.equal(soloById.get('darkmoon-card-blue-dragon'),undefined);
 assert.equal(rankings.feral.find(group => group.slot === '神像').items[0][0], 'idol-dream');
 for (const [slot,id] of [['頭部','eye-rend'], ['手套','timbermaw-brawlers']]) {
   const group = rankings.feral.find(group => group.slot === slot);

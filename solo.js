@@ -12,11 +12,13 @@
   const safe = value => String(value).replace(/[&<>"']/g,ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const specLabels = {feral:'貓德', resto:'恢復德'};
   const groups = {
+    quest:'可單人完成的野外任務',
     pvp:'可單排 PvP',
     event:'野外材料與活動',
     craft:'刷材料與製作',
-    market:'拍賣場與單人準備',
-    elite:'可試單刷的精英任務'
+    market:'拍賣場與交易',
+    elite:'精英任務 · 可嘗試單刷',
+    prep:'可先單人做前置 · 後續需跑副本'
   };
   const requestedSpec = new URLSearchParams(location.search).get('spec');
   if (requestedSpec === 'feral' || requestedSpec === 'resto') $('soloSpec').value = requestedSpec;
@@ -32,8 +34,13 @@
     const spec = $('soloSpec').value;
     const method = $('soloMethod').value;
     const missingOnly = $('soloMissing').checked;
-    const visible = routes.filter(route => (spec === 'all' || (route.specs || [items.get(route.id).spec]).includes(spec))
-      && (method === 'all' || route.group === method) && (!missingOnly || !state.owned.includes(route.id)));
+    const query = $('soloSearch').value.trim().toLocaleLowerCase();
+    const visible = routes.filter(route => {
+      const item = items.get(route.id);
+      return (spec === 'all' || (route.specs || [item.spec]).includes(spec))
+        && (method === 'all' || route.group === method) && (!missingOnly || !state.owned.includes(route.id))
+        && (!query || [item.name,item.original,item.slot,item.source,route.place].join(' ').toLocaleLowerCase().includes(query));
+    });
     $('soloCount').textContent = `顯示 ${visible.length} 條路線`;
     $('soloEmpty').hidden = visible.length > 0;
     $('soloGrid').innerHTML = Object.entries(groups).map(([group,label]) => {
@@ -52,10 +59,11 @@
             </header>
             <h3>${itemButton(item)}</h3>
             <div class="solo-rank">${specs.map(value => `<a class="evidence" href="compare.html?spec=${value}#item-${item.id}">${specLabels[value]} ${safe(window.WOW_RANK_LABEL(ranks[value].get(item.id)))} · 比較${safe(item.slot)}</a>`).join('')}</div>
-            <p class="solo-place">${safe(route.place)}</p>
+            <p class="solo-place">${safe(route.place || item.source)}</p>
             <ol>${(route.steps || item.steps).map(step => `<li>${safe(step)}</li>`).join('')}</ol>
             <a class="evidence" href="${item.routeUrl || item.itemUrl}" target="_blank" rel="noopener noreferrer">${item.routeUrl === window.WOW_DATA.sources.alterac ? '暴雪奧山更新' : 'Forever 來源'}</a>
             ${group === 'pvp' && item.routeUrl !== item.itemUrl ? `<a class="evidence route-crosslink" href="${item.itemUrl}" target="_blank" rel="noopener noreferrer">Forever 物品資料</a>` : ''}
+            ${item.dungeon ? `<a class="evidence route-crosslink" href="index.html?dungeon=${item.dungeon}#gear-${item.id}">查看副本路線</a>` : ''}
           </article>`;
         }).join('')}</div>
       </section>`;
@@ -63,6 +71,7 @@
   }
 
   for (const id of ['soloSpec','soloMethod','soloMissing']) $(id).addEventListener('change', () => render());
+  $('soloSearch').addEventListener('input', () => render());
   $('soloGrid').addEventListener('change', event => {
     const id = event.target.dataset.soloOwned;
     if (!id) return;

@@ -97,6 +97,10 @@
 .solo-rank a,.route-crosslink {color:#e5c7ff}
 .route-crosslink {display:inline-block;margin-inline:0 .65rem}
 .solo-card>.route-crosslink {margin-inline:.65rem 0}
+.rank-position {white-space:normal}
+.rank-reference {display:inline-block;margin-inline-start:.3rem;color:#e5c7ff}
+.rank-tip {margin:0;padding:12px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;line-height:1.5}
+.rank-tip strong {color:#e5c7ff}
 .solo-place {margin:0;color:#e6cc96;font-size:.86rem;font-weight:650}
 .solo-card ol {padding-left:1.35rem;margin:10px 0 12px;color:var(--muted);line-height:1.65;font-size:.88rem}
 .solo-card li+li {margin-top:.35rem}

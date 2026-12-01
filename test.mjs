@@ -47,7 +47,18 @@ for (const spec of ['feral','resto']) {
   for (const group of rankings[spec]) {
     for (const [id] of group.items) assert.equal(itemsById.get(id)?.slot, group.slot, `排序物品部位錯誤：${id}`);
   }
+  for (const [id,tier] of context.window.WOW_GUIDE_TIERS[spec]) {
+    assert.ok(ranked.includes(id), `${spec} 缺少 Wowhead ${tier} 裝備：${id}`);
+    const item = itemsById.get(id);
+    assert.ok(item.source || item.price, `缺少 Wowhead 裝備取得來源：${id}`);
+    assert.ok(item.itemUrl.startsWith('https://www.wowhead.com/forever/'), `物品來源版本錯誤：${id}`);
+  }
 }
+assert.equal([...context.window.WOW_GUIDE_TIERS.feral.values()].filter(tier => tier === '替代 BiS' || tier === 'Great').length,45);
+assert.equal([...context.window.WOW_GUIDE_TIERS.resto.values()].filter(tier => tier.startsWith('Great')).length,16);
+assert.equal(context.window.WOW_TIGER_SUFFIX.size,8);
+assert.equal(context.window.WOW_TIGER_SUFFIX.get('腳部'),'替代 BiS');
+assert.match(itemsById.get('darkmoon-card-blue-dragon').source,/尚未開放/);
 for (const [id,dungeon,method] of [
   ['grand-crusader-hammer','strath','需求'], ['hammer-grace','brd','寶箱'],
   ['lorespinner','dm','任務'], ['bonecrusher','dm','任務'], ['idol-ferocity','brd','需求']

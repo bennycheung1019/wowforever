@@ -17,6 +17,13 @@ window.WOW_DATA = {
   // priority: high=主要目標, medium=順路, set=野性之心 T0 / T0.5 素材.
   // certainty: guide=Forever guide states source, check=prior checklist only; confirm in game.
   gear: [
+    {"id": "wristguards-of-renown", "slot": "護腕", "spec": "feral", "method": "需求", "source": "黑石深淵皇座廳 · 達格蘭·索瑞森大帝", "dungeon": "brd", "priority": "medium", "certainty": "guide", "ref": "feral", "guideNote": "副本掉落的力量、敏捷護腕。"},
+    {"id": "heart-of-wyrmthalak", "slot": "飾品", "spec": "feral", "method": "需求", "source": "黑石塔下層尾王 · 維姆薩拉克", "dungeon": "lbrs", "priority": "medium", "certainty": "guide", "ref": "feral", "guideNote": "攻擊有機會觸發火焰傷害，對獸人效果更強。"},
+    {"id": "counterattack-lodestone", "slot": "飾品", "spec": "feral", "method": "寶箱", "source": "厄運北 · 戈多克貢品（Mizzle the Crafty）", "dungeon": "dm", "priority": "medium", "certainty": "guide", "ref": "feral", "guideNote": "攻強 30，對機械生物加倍。",
+      "steps": [
+        "組隊走貢品路線，盡量讓可略過的守衛活著。打倒戈多克大王後，與狡猾的米茲勒交談，再開戈多克貢品箱。"
+      ]
+    },
     {id:'grand-crusader-hammer',slot:'雙手武器',spec:'resto',source:'斯坦索姆血色區尾王 · 大十字軍達索漢／巴納札爾',method:'需求',dungeon:'strath',priority:'medium',certainty:'guide',ref:'resto'},
     {id:'hammer-grace',slot:'主手',spec:'resto',source:'黑石深淵 · 七賢之箱',method:'寶箱',dungeon:'brd',priority:'medium',certainty:'guide',ref:'resto'},
     {id:'lorespinner',slot:'主手',spec:'resto',source:'厄運之槌東區 · 蕾瑟塔蒂絲的網',method:'任務',dungeon:'dm',priority:'medium',certainty:'guide',ref:'resto'},
@@ -60,12 +67,173 @@ window.WOW_DATA = {
   ],
   // Weapon targets shown in the comparison guide, including battleground and world sources.
   comparisonGear: [
+    {"id": "outlaws-collar", "slot": "頭部", "spec": "feral", "method": "製作", "source": "製皮 300；成品可交易，圖樣取得待確認", "routeUrl": "https://www.wowhead.com/forever/item=279302", "guideNote": "同屬頭部替代 BiS，想跳過 T0.5 可比較成品價格。",
+      "steps": [
+        "可先查拍賣場成品或問製皮師。圖樣來源仍待確認。",
+        "已學圖樣的製皮師需準備 Malleable Essence of Nature 3、魔皮（Fel Hide）2、魔化皮革（Fel Leather）22。"
+      ]
+    },
+    {"id": "highlanders-leather-shoulders", "slot": "肩部", "spec": "feral", "method": "聲望商人", "source": "聯盟 · 阿拉希盆地 · 阿拉索聯軍崇拜", "guideNote": "聯盟版；與部落版本同定位。",
+      "steps": [
+        "單排阿拉希盆地並累積阿拉索聯軍聲望。到崇拜後，在阿拉希高地避難谷地找軍需官買 60 級皮甲肩。"
+      ]
+    },
+    {"id": "defilers-leather-shoulders", "slot": "肩部", "spec": "feral", "method": "聲望商人", "source": "部落 · 阿拉希盆地 · 污染者崇拜", "guideNote": "部落版；與聯盟版本同定位。",
+      "steps": [
+        "單排阿拉希盆地並累積污染者聲望。到崇拜後，在阿拉希高地落錘鎮附近找軍需官買 60 級皮甲肩。"
+      ]
+    },
+    {"id": "cloak-of-the-honor-guard", "slot": "披風", "spec": "feral", "method": "聲望商人", "source": "聯盟 · 阿拉索聯軍崇拜 · 避難谷地", "guideNote": "攻強 34；部落對應亡靈衛兵披風。",
+      "steps": [
+        "單排阿拉希盆地。阿拉索聯軍達崇拜後，找避難谷地的軍需官買披風。"
+      ]
+    },
+    {"id": "deathguards-cloak", "slot": "披風", "spec": "feral", "method": "聲望商人", "source": "部落 · 污染者崇拜 · 落錘鎮附近", "guideNote": "攻強 34；聯盟對應榮譽衛士披風。",
+      "steps": [
+        "單排阿拉希盆地。污染者達崇拜後，找落錘鎮附近的軍需官買披風。"
+      ]
+    },
+    {"id": "timbermaw-tunic", "slot": "胸部", "spec": "feral", "method": "製作", "source": "製皮 300 · 黑喉要塞（Blackmaw Hold）圖樣／拍賣場", "routeUrl": "https://www.wowhead.com/forever/item=252893", "guideNote": "Wowhead 推薦配裝和最高輸出配裝都選這件。",
+      "steps": [
+        "想直接換裝可找拍賣場成品，或找學過圖樣的製皮師。想刷圖樣則到艾薩拉的 Blackmaw Hold 打 Blackmaw Druid。",
+        "備魔化皮 6、強力魔精 20、生命精華 20、Pristine Scale 10、熟化毛皮 4、符文線 10、Fel Leather 20。"
+      ]
+    },
+    {"id": "dawn-armor", "slot": "胸部", "spec": "feral", "method": "製作", "source": "製皮 300 · 厄運北圖樣／拍賣場", "routeUrl": "https://www.wowhead.com/forever/item=252892", "guideNote": "製皮替代；敏捷 37、命中和致命一擊各 1%。",
+      "steps": [
+        "可買成品或找製皮師代工。自己刷圖樣時，到厄運北打戈多克巨魔法師（Gordok Ogre-Mage）。",
+        "備魔化皮 6、守護之石 10、水之精華 20、Pristine Scale 10、熟化毛皮 4、符文線 10、Fel Leather 20。"
+      ]
+    },
+    {"id": "defias-enforcers-chest", "slot": "胸部", "spec": "feral", "method": "區域掉落", "source": "奧卡茲監獄（Alcaz Prison）· 小怪掉落／拍賣場", "guideNote": "可交易的皮甲胸部過渡裝。",
+      "steps": [
+        "在奧卡茲監獄清迪菲亞傭兵等小怪。裝備後綁定，也可在拍賣場找成品。"
+      ]
+    },
+    {"id": "deepfury-bracers", "slot": "護腕", "spec": "feral", "method": "世界掉落", "source": "世界稀有掉落／拍賣場", "guideNote": "容易確認價位的敏捷護腕。",
+      "steps": [
+        "可交易。拍賣場可用深怒護腕或 Deepfury Bracers 搜尋，沒有指定首領。"
+      ]
+    },
+    {"id": "panic-hands", "slot": "手套", "spec": "feral", "method": "野外精英任務", "source": "艾薩拉 · Deadliest Catch（兩陣營）", "routeUrl": "https://www.wowhead.com/forever/quest=89015", "guideNote": "13 力量和 13 敏捷；與劣化帽是同一任務的擇一獎勵。",
+      "steps": [
+        "先做艾薩拉的釣魚前置 Winter Frontier Fishery。聯盟找塔倫迪斯營地的 Berdun Cliffbrew，部落找瓦羅莫克的 Kurll（部落任務 91611）。",
+        "到艾薩拉北岸或南岸外的深水打 Mammoth Shark，取肉後回原 NPC 選恐慌之手。精英不好打時可找隊友。"
+      ]
+    },
+    {"id": "might-of-the-timbermaw", "slot": "腰帶", "spec": "feral", "method": "製作", "source": "木喉要塞圖樣 · 製皮或拍賣場", "routeUrl": "https://www.wowhead.com/forever/item=19326", "guideNote": "力量 21 和敏捷 14；可交易的腰帶。",
+      "steps": [
+        "可直接買成品或請製皮師代工。自製前先看木喉要塞 Meilosh 的圖樣及聲望要求。"
+      ]
+    },
+    {"id": "outriders-leather-pants", "slot": "腿部", "spec": "feral", "method": "聲望商人", "source": "部落 · 戰歌峽谷 · 戰歌偵察騎兵崇拜", "guideNote": "部落版；也有額外護甲。",
+      "steps": [
+        "單排戰歌峽谷刷聲望。到崇拜後，在貧瘠之地找 Kelm Hargunth，購買 60 級皮甲腿。"
+      ]
+    },
+    {"id": "sentinels-leather-pants", "slot": "腿部", "spec": "feral", "method": "聲望商人", "source": "聯盟 · 戰歌峽谷 · 銀翼哨兵崇拜", "guideNote": "聯盟版；與部落版本同定位。",
+      "steps": [
+        "單排戰歌峽谷刷聲望。到崇拜後，在梣谷找 Illiyana Moonblaze，購買 60 級皮甲腿。"
+      ]
+    },
+    {"id": "plaguehound-leggings", "slot": "腿部", "spec": "feral", "method": "世界掉落", "source": "可交易；斯坦索姆小怪來源沿用經典紀錄，Forever 待核", "routeUrl": "https://foreverchanges.pro/item/18736/plaguehound-leggings", "guideNote": "敏捷 30、命中 1%；可按拍賣場價格決定。",
+      "steps": [
+        "優先查拍賣場成品。現有資料能核對 Forever 物品屬性，斯坦索姆小怪來源仍待核。"
+      ]
+    },
+    {"id": "mongoose-boots", "slot": "腳部", "spec": "feral", "method": "製作", "source": "製皮 · 拍賣場成品或代工", "routeUrl": "https://www.wowhead.com/forever/item=18507", "guideNote": "敏捷 23；可交易的鞋。",
+      "steps": [
+        "可買成品，或備硬甲皮 12、空氣精華 6、黑鑽石 4、熟化毛皮 2、符文線 4 找製皮師。"
+      ]
+    },
+    {"id": "sandstalker-ankleguards", "slot": "腳部", "spec": "feral", "method": "需求", "source": "祖爾法拉克 · 稀有首領澤雷利斯（Zerillis）", "guideNote": "敏捷 17；等高階鞋時可用。",
+      "steps": [
+        "進祖爾法拉克後留意澤雷利斯。這是稀有首領，沒有出現就沒有這趟的掉落機會。"
+      ]
+    },
+    {"id": "mark-of-fordring", "slot": "頸部", "spec": "feral", "method": "任務", "source": "提里奧·弗丁任務鏈 · In Dreams", "routeUrl": "https://www.wowhead.com/forever/quest=5944", "guideNote": "攻強 26、致命一擊 1%；可先戴到暗月護符。",
+      "steps": [
+        "從東瘟疫之地的提里奧·弗丁開始前置，做完救贖系列以解鎖最後的 In Dreams。",
+        "到西瘟疫之地壁爐谷與泰蘭·弗丁會合，完成護送與後續事件，再向提里奧交任務選項鍊。"
+      ]
+    },
+    {"id": "protectors-band", "slot": "戒指", "spec": "feral", "method": "聲望商人", "source": "聯盟 · 戰歌峽谷 · 銀翼哨兵尊敬", "guideNote": "聯盟版；可搭配另一枚戒指。",
+      "steps": [
+        "單排戰歌峽谷刷到銀翼哨兵尊敬，到梣谷找 Illiyana Moonblaze。確認是需求等級 58 的戒指。"
+      ]
+    },
+    {"id": "legionnaires-band", "slot": "戒指", "spec": "feral", "method": "聲望商人", "source": "部落 · 戰歌峽谷 · 戰歌偵察騎兵尊敬", "guideNote": "部落版；可搭配另一枚戒指。",
+      "steps": [
+        "單排戰歌峽谷刷到戰歌偵察騎兵尊敬，到貧瘠之地找 Kelm Hargunth。確認是需求等級 58 的戒指。"
+      ]
+    },
+    {"id": "flamebreak-talisman", "slot": "飾品", "spec": "feral", "method": "需求", "source": "黑喉要塞（Blackmaw Hold）· Unbound Spirit", "guideNote": "主動加敏捷；附近有元素生物時加成更大。"},
+    {"id": "cleansed-vilebranch-medallion", "slot": "飾品", "spec": "feral", "method": "任務", "source": "聯盟 · 辛特蘭 · 拯救沙普比克", "routeUrl": "https://www.wowhead.com/forever/quest=2994", "guideNote": "森林和草原內的攻強加成為平時三倍。",
+      "steps": [
+        "接續聯盟沙普比克任務鏈，前往辛特蘭辛薩羅。取得開籠鑰匙，放出沙普比克後交任務。"
+      ]
+    },
+    {"id": "rune-of-the-guard-captain", "slot": "飾品", "spec": "feral", "method": "任務", "source": "部落 · 辛特蘭 · 惡齒村衛兵隊長", "routeUrl": "https://www.wowhead.com/forever/quest=7862", "guideNote": "與聯盟勳章同定位；森林和草原加成更高。",
+      "steps": [
+        "到辛特蘭惡齒村接 Job Opening: Guard Captain of Revantusk Village。前往辛薩羅完成所列擊殺目標，再回村交任務。"
+      ]
+    },
+    {"id": "bolts-charged-eyeball", "slot": "飾品", "spec": "feral", "method": "需求", "source": "塑形者露臺（The Shaper’s Terrace）· Bolt", "guideNote": "觸發可傷目標或自己，對恐龍傷害更高。"},
+    {"id": "highborne-research-tablet", "slot": "飾品", "spec": "feral", "method": "任務", "source": "聯盟 · 艾薩拉 · Your Final Reward", "routeUrl": "https://www.wowhead.com/forever/quest=89053", "guideNote": "觸發秘法傷害，對納迦和薩特加倍。",
+      "steps": [
+        "從 Making Contact 開始，接續完成薩莉亞（Saria）的高等精靈石板相關任務。",
+        "到 Your Final Reward 跟隨薩莉亞，完成紀念碑事件並擊敗 Lady Sesspira，再交任務。"
+      ]
+    },
+    {"id": "molten-heart-of-the-mountain", "slot": "飾品", "spec": "feral", "method": "製作", "source": "本人附魔 265 · 黑石塔上層圖樣", "routeUrl": "https://www.wowhead.com/forever/item=249520", "guideNote": "主動加攻強，在火山地區加倍。",
+      "steps": [
+        "黑石塔上層打烈焰衛士艾博希爾取公式。附魔達 265 後，準備山脈之血 1、大地精華 1、小塊魔光碎片 3。",
+        "成品拾取綁定，由角色本人製作。"
+      ]
+    },
+    {"id": "legionite-glaive", "slot": "雙手武器", "spec": "feral", "method": "製作", "source": "本人鍛造 300 · 補給陣營設計圖", "routeUrl": "https://www.foreverdb.app/en/forever/items/251471/plans-legionite-glaive", "guideNote": "命中 1%、攻強 54；適合已練鍛造的角色。",
+      "steps": [
+        "到補給陣營營地查設計圖。聯盟到赤脊山找 Stondry Darkhammer，部落到貧瘠之地找 Gor’mak。資料庫列價為 120 點商人好感度，台服以商人視窗為準。",
+        "學會後由本人鍛造。準備 Legionite Bar 15、Heavy Thorium Bar 8、Azerothium Bar 10、Torbernite 4、Death Lotus 1。成品拾取綁定。"
+      ]
+    },
+    {"id": "beastslayers-trident", "slot": "雙手武器", "spec": "feral", "method": "任務", "source": "塑形者露臺（The Shaper’s Terrace）· 副本任務", "routeUrl": "https://www.wowhead.com/forever/quest=95925", "guideNote": "命中 1.6%；對野獸額外加攻強。",
+      "steps": [
+        "先接陣營版本的副本任務。聯盟是 Mapping the Way Forward，部落是 The Dark Crystal。",
+        "組隊完成任務要求，回任務 NPC 交件時選三叉戟。"
+      ]
+    },
+    {"id": "don-julios-band", "slot": "戒指", "spec": "feral", "method": "聲望商人", "source": "奧特蘭克山谷 · 己方聲望崇拜", "guideNote": "與真幣戒指可一起裝備，適合和無堅不摧之力一起刷聲望。",
+      "steps": [
+        "可單排奧山，跟隊拿塔、墓地、礦坑等目標。雷矛衛隊（聯盟）／霜狼氏族（部落）達崇拜後，向奧特蘭克山脈己方軍需官用金幣買。"
+      ]
+    },
+    {"id": "behemoth-bones", "slot": "飾品", "spec": "feral", "method": "需求", "source": "黑喉要塞（Blackmaw Hold）· Blackmaw Behemoth", "guideNote": "Wowhead 推薦配裝飾品；常駐攻強 34。"},
+    {"id": "ring-of-natures-cycles", "slot": "戒指", "spec": "resto", "method": "任務", "source": "海加爾山 · Work Well Done", "routeUrl": "https://www.wowhead.com/forever/quest=93848", "guideNote": "精神 14、治療 20；在兩枚首選戒指到手前可用。",
+      "steps": [
+        "從 The Staff of the Mountain 起，接續 Paying Back the Pact 和 Ve’han’s Fall。完成山頂事件後，向 Ketharas 回報並選自然循環戒指。"
+      ]
+    },
+    {"id": "darkmoon-card-blue-dragon", "slot": "飾品", "spec": "resto", "method": "活動兌換", "source": "暗月野獸套牌 · Wowhead 攻略標為尚未開放", "guideNote": "回魔向的 Great 候選，攻略目前未列為可刷。",
+      "steps": [
+        "先查看台服活動是否已開放野獸套牌與兌換任務，再考慮收卡。"
+      ]
+    },
+    {"id": "mystic-mushroom", "slot": "神像", "spec": "resto", "method": "製作", "source": "本人附魔 130 · 陣營補給商人", "routeUrl": "https://www.wowhead.com/forever/item=249476", "guideNote": "常駐精神提高 5%；適合看重續航的治療配置。",
+      "steps": [
+        "在赤脊山三岔路口（聯盟）或貧瘠之地十字路口附近（部落）找補給陣營附魔商人，以 45 點商人好感度買公式。",
+        "準備小塊閃光碎片 1、強效魔法精華 2、奇異之塵 5、Red-speckled Mushroom 1，由本人製作。"
+      ]
+    },
     {id:'unstoppable-force',slot:'雙手武器',spec:'feral',source:'奧特蘭克山谷崇拜 · 陣營軍需官',method:'聲望商人'},
     {id:'ice-barbed-spear',slot:'雙手武器',spec:'feral',source:'奧特蘭克山谷勝場任務獎勵',method:'任務'},
     {id:'lifegiver',slot:'副手',spec:'resto',source:'奧特蘭克山谷崇拜 · 陣營軍需官',method:'聲望商人'},
     {id:'brightwood-staff',slot:'雙手武器',spec:'resto',source:'世界掉落 · 可找拍賣場',method:'世界掉落'}
   ],
   tokens: [
+    {"id": "howlers-furs", "slot": "披風", "spec": "feral", "method": "真幣兌換", "price": 75, "recommended": false, "ref": "feral", "guideNote": "命中 1%、攻強 28；以 75 枚真幣購入。"},
+    {"id": "adaptive-combat-assistant", "slot": "飾品", "spec": "feral", "method": "真幣兌換", "price": 125, "recommended": false, "ref": "feral", "guideNote": "降低被閃躲與招架的機率；與其他同類真幣飾品共用唯一裝備限制。"},
+    {"id": "caretakers-cord", "slot": "腰帶", "spec": "resto", "method": "真幣兌換", "price": 100, "recommended": false, "ref": "resto", "guideNote": "100 枚真幣；治療、精神與耐力兼具。"},
     {id:'serenity',name:'平靜力場',original:'Serenity Field',slot:'飾品',spec:'resto',price:125,recommended:true,ref:'resto'},
     {id:'blessed-band',name:'祝福聖光指環',original:'Blessed Band of Light',slot:'戒指',spec:'resto',price:75,recommended:true,ref:'resto'},
     {id:'idol-synthesis',name:'Idol of Synthesis',slot:'神像',spec:'resto',price:50,recommended:true,ref:'resto'},

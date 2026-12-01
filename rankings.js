@@ -1,6 +1,26 @@
 // Compare the tracked items by slot, using the linked Forever pre-raid guides.
 window.WOW_SLOT_ORDER = ['頭部','頸部','肩部','披風','胸部','護腕','手套','腰帶','腿部','腳部','戒指','飾品','主手','副手','雙手武器','神像'];
 window.WOW_RANK_LABEL = rank => rank === 1 ? '首選' : typeof rank === 'number' ? `第 ${rank} 選` : rank;
+// The per-slot tables in Wowhead's Phase 1 Forever guides. Faction equivalents share the source tier.
+const wowheadTiers = {
+  feral: {
+    'BiS': ['feralheart-cap','darkmoon-amulet','cape-black-baron','timbermaw-tunic','theramore-gloves','raider-gloves','shifters-belt','warbear-woolies','swiftwalker','cutthroats-signet','don-julios-band','blackhand-breadth','behemoth-bones','unstoppable-force','idol-dream'],
+    '替代 BiS': ['eye-rend','outlaws-collar','dawn-armor','timbermaw-brawlers','protectors-band','legionnaires-band','flamebreak-talisman','heart-of-wyrmthalak','counterattack-lodestone','cleansed-vilebranch-medallion','rune-of-the-guard-captain','hand-justice','legionite-glaive'],
+    'Great': ['dark-warder','highlanders-leather-shoulders','defilers-leather-shoulders','blackveil','howlers-furs','cloak-of-the-honor-guard','deathguards-cloak','feralheart-tunic','defias-enforcers-chest','tombstone','warpwood-bracers','bracers-eclipse','deepfury-bracers','wristguards-of-renown','feralheart-bands','panic-hands','might-of-the-timbermaw','outriders-leather-pants','sentinels-leather-pants','plaguehound-leggings','mongoose-boots','sandstalker-ankleguards','mark-of-fordring','adaptive-combat-assistant','bolts-charged-eyeball','highborne-research-tablet','molten-heart-of-the-mountain','ice-barbed-spear','bonecrusher','beastslayers-trident','idol-ferocity','howling-idol']
+  },
+  resto: {
+    'BiS': ['feralheart-mantle','hide-wild','feralheart-bindings','feralheart-gauntlets','sash-mercy','devout-skirt','feralheart-sandals','animated-chain','band-mending','blessed-band','serenity','royal-seal','mindtap','gift-elven-magi','lifegiver','brightwood-staff','idol-synthesis'],
+    'Great': ['feralheart-headdress','mooncloth-shoulders','archivist-cape','robes-exalted','bleak-howler','exalted-hands','caretakers-cord','feralheart-pants','ogreseer-boots','heart-fiend','ring-of-natures-cycles','lorespinner','penelope-rose','grand-crusader-hammer','mystic-mushroom'],
+    'Great · 回魔': ['darkmoon-card-blue-dragon']
+  }
+};
+window.WOW_GUIDE_TIERS = Object.fromEntries(Object.entries(wowheadTiers).map(([spec, tiers]) => [spec,
+  new Map(Object.entries(tiers).flatMap(([tier, ids]) => ids.map(id => [id, tier])))
+]));
+window.WOW_TIGER_SUFFIX = new Map([
+  ['頭部','Great'], ['頸部','Great'], ['披風','Great'], ['胸部','Great'], ['護腕','Great'],
+  ['手套','Great'], ['腳部','替代 BiS'], ['戒指','Great']
+]);
 window.WOW_RANKINGS = {
   feral: [
     {slot:'雙手武器', items:[
@@ -16,7 +36,7 @@ window.WOW_RANKINGS = {
     {slot:'頸部', items:[['darkmoon-amulet',1,'Forever 團本前攻略首選；19 敏捷、10 力量。需要 1,200 張暗月獎券。']]},
     {slot:'肩部', items:[['dark-warder',1,'這份副本清單中較強。'],['death-clutch',2,'過渡選擇。']]},
     {slot:'披風', items:[['cape-black-baron',1,'這份清單中的首選。'],['blackveil',2,'先穿，等黑爵士的斗篷。'],['shadow-prowler',3,'較容易替換的過渡品。']]},
-    {slot:'胸部', items:[['tombstone',1,'本清單僅收錄一件；對照完整攻略再決定最終裝備。']]},
+    {slot:'胸部', items:[['tombstone','副本選擇','通靈學院的過渡胸甲。木喉外套和黎明護甲是攻略列出的製皮升級。']]},
     {slot:'護腕', items:[['warpwood-bracers',1,'偏力量與敏捷；可和日蝕護腕的攻強比較。'],['bracers-eclipse',1,'同級替代，依其他部位屬性選。']]},
     {slot:'手套', items:[
       ['theramore-gloves',1,'聯盟的暗矛群島崇拜獎勵。11 力量、27 敏捷，與部落版本同屬性。'],
@@ -27,7 +47,7 @@ window.WOW_RANKINGS = {
     {slot:'腿部', items:[['warbear-woolies',1,'Forever 團本前攻略首選；28 力量、18 敏捷。可找製皮師或買成品。']]},
     {slot:'腳部', items:[['swiftwalker',1,'尾王房的茉艾拉／高階女祭司掉落。']]},
     {slot:'戒指', items:[['cutthroats-signet',1,'真幣戒指；兩個戒指欄可同時裝備。']]},
-    {slot:'飾品', items:[['blackhand-breadth',1,'穩定輸出選擇。'],['hand-justice',1,'效果型替代，與黑手飾物可同時裝備；實際收益視戰鬥而定。']]},
+    {slot:'飾品', items:[['blackhand-breadth',1,'穩定輸出選擇。'],['hand-justice','替代 BiS','與黑手飾物可同時裝備；實際收益視戰鬥而定。']]},
     {slot:'神像', items:[
       ['idol-dream',1,'Forever 團本前攻略首選；撕扯延長 2 秒。需要本人附魔 300。'],
       ['idol-ferocity',2,'黑石深淵首領掉落；爪擊和掃擊各少耗 2 點能量，適合常用這兩招時過渡。'],
@@ -68,7 +88,9 @@ window.WOW_RANKINGS = {
 // Set upgrades are evaluated in the context of the intended set bonus.
 (() => {
   const {pieces} = window.WOW_SET;
+  const {gear, comparisonGear, tokens} = window.WOW_DATA;
   const ranks = window.WOW_RANKINGS;
+  const tierOrder = {'BiS':0, '替代 BiS':1, 'Great':2, 'Great · 回魔':2};
   for (const spec of ['resto','feral']) {
     for (const piece of pieces) {
       let group = ranks[spec].find(group => group.slot === piece.slot);
@@ -89,6 +111,20 @@ window.WOW_RANKINGS = {
       if ((spec === 'resto' || piece.base === 'wildheart-bracers') && !group.items.some(([id]) => id === piece.base)) {
         group.items.push([piece.base,'套裝前置','T0 可先穿，交任務可換成 T0.5 專精版本。']);
       }
+    }
+    const tiers = window.WOW_GUIDE_TIERS[spec];
+    for (const item of [...gear, ...comparisonGear, ...tokens]) {
+      if (item.spec !== spec || !item.guideNote) continue;
+      let group = ranks[spec].find(group => group.slot === item.slot);
+      if (!group) {
+        group = {slot:item.slot, items:[]};
+        ranks[spec].push(group);
+      }
+      const tier = tiers.get(item.id);
+      group.items.push([item.id, tier === 'BiS' ? 1 : tier, item.guideNote]);
+    }
+    for (const group of ranks[spec]) {
+      group.items.sort(([a],[b]) => (tierOrder[tiers.get(a)] ?? 3) - (tierOrder[tiers.get(b)] ?? 3));
     }
     ranks[spec].sort((a,b) => window.WOW_SLOT_ORDER.indexOf(a.slot) - window.WOW_SLOT_ORDER.indexOf(b.slot));
   }

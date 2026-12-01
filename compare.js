@@ -3,11 +3,11 @@
   const {gear, tokens, comparisonGear, soloGear} = window.WOW_DATA;
   const {pieces, stages, upgrades} = window.WOW_SET;
   const ranks = window.WOW_RANKINGS;
-  const guideTiers = window.WOW_GUIDE_TIERS;
   const tigerSuffix = window.WOW_TIGER_SUFFIX;
   const {item:itemButton, route:routeButton} = window.WOW_POPUP;
   const items = new Map([...gear, ...tokens, ...upgrades, ...comparisonGear, ...soloGear].map(item => [item.id, item]));
   const soloRoutes = new Map(window.WOW_SOLO_ROUTES.map(route => [route.id,route]));
+  const rankSearchAliases = {1:'bis', 2:'第二選 第2選 替代 BiS Alternative BiS', 3:'Great'};
   const storageKey = 'wowforever-druid-progress-v1';
   const $ = id => document.getElementById(id);
   let spec = new URLSearchParams(location.search).get('spec') === 'resto' ? 'resto' : 'feral';
@@ -75,7 +75,6 @@
   function renderRankings(state) {
     const query = $('compareSearch').value.trim().toLocaleLowerCase();
     const ownedOnly = $('compareOwnedOnly').checked;
-    const tiers = guideTiers[spec];
     document.querySelectorAll('[data-spec]').forEach(button => {
       const active = button.dataset.spec === spec;
       button.classList.toggle('active', active);
@@ -83,13 +82,12 @@
     });
     const groups = ranks[spec].map(group => {
       const suffixTier = spec === 'feral' && !ownedOnly ? tigerSuffix.get(group.slot) : undefined;
-      const suffixSearch = `${group.slot} 猛虎 老虎 綠裝 詞綴 of the tiger ${suffixTier === '替代 BiS' ? '替代 BiS Alternative BiS' : 'Great'}`;
+      const suffixSearch = `${group.slot} 猛虎 老虎 綠裝 詞綴 of the tiger ${window.WOW_RANK_LABEL(suffixTier)} ${rankSearchAliases[suffixTier] || ''}`;
       const tiger = suffixTier && suffixSearch.toLowerCase().includes(query) ? suffixTier : undefined;
-      const visible = group.items.filter(([id]) => {
+      const visible = group.items.filter(([id,rank]) => {
         const item = items.get(id);
-        const tier = tiers.get(id);
         return (!ownedOnly || isOwned(item,state))
-          && (!query || [item.name,item.original,group.slot,item.source,tier,tier === '替代 BiS' ? 'Alternative BiS' : ''].join(' ').toLocaleLowerCase().includes(query));
+          && (!query || [item.name,item.original,group.slot,item.source,window.WOW_RANK_LABEL(rank),rankSearchAliases[rank]].join(' ').toLocaleLowerCase().includes(query));
       });
       return {...group, tiger, visible};
     }).filter(group => group.visible.length || group.tiger);
@@ -98,26 +96,30 @@
     const suffixCount = groups.filter(group => group.tiger).length;
     $('compareCount').textContent = `${itemCount} 件裝備${suffixCount ? ` · ${suffixCount} 個部位有詞綴建議` : ''}`;
     $('compareEmpty').hidden = groups.length > 0;
-    $('rankingGrid').innerHTML = groups.map(group => `
-      <section class="rank-card" id="slot-${safe(group.slot)}">
+    $('rankingGrid').innerHTML = groups.map(group => {
+      const rows = group.visible.map(([id,rank,note]) => {
+        const item = items.get(id);
+        const label = window.WOW_RANK_LABEL(rank);
+        const solo = soloRoutes.get(id);
+        return `<article id="item-${id}" class="rank-row ${isOwned(item,state) ? 'is-owned' : ''}">
+          <div class="rank-position ${rank === 1 ? 'first' : ''}">${safe(label)}</div>
+          <div class="rank-item">${itemButton(item)}<small>${safe(item.original)}</small>
+            <p>${safe(note)}</p><div class="rank-source">${safe(item.source || `${item.price} 真幣兌換`)}</div>${routeButton(item)}
+            ${item.dungeon ? `<a class="evidence route-crosslink" href="index.html?dungeon=${item.dungeon}#gear-${id}">查看副本清單</a>` : ''}
+            ${solo ? `<a class="evidence route-crosslink" href="solo.html?spec=${spec}#route-${id}">${solo.group === 'prep' ? '可先單人做的前置' : '單人頁路線'}</a>` : ''}
+            ${item.price ? '<a class="evidence route-crosslink" href="index.html#tokens">查看真幣清單</a>' : ''}</div>
+          ${checkbox(item,state)}
+        </article>`;
+      });
+      if (group.tiger) {
+        const index = group.visible.findIndex(([,rank]) => rank > group.tiger);
+        rows.splice(index < 0 ? rows.length : index, 0, `<p class="rank-tip"><strong>${window.WOW_RANK_LABEL(group.tiger)}</strong> · 50 級以上的「猛虎」詞綴綠裝（of the Tiger）。可在拍賣場按部位搜尋，核對力量和敏捷。</p>`);
+      }
+      return `<section class="rank-card" id="slot-${safe(group.slot)}">
         <header><h2>${safe(group.slot)}</h2><small>${group.visible.length ? `${group.visible.length} 件` : '隨機詞綴'}</small></header>
-        <div class="rank-rows">${group.visible.map(([id,rank,note]) => {
-          const item = items.get(id);
-          const label = window.WOW_RANK_LABEL(rank);
-          const tier = tiers.get(id);
-          const solo = soloRoutes.get(id);
-          return `<article id="item-${id}" class="rank-row ${isOwned(item,state) ? 'is-owned' : ''}">
-            <div class="rank-position ${rank === 1 || rank === '四件目標' ? 'first' : ''}">${safe(label)}</div>
-            <div class="rank-item">${itemButton(item)}<small>${safe(item.original)}${tier && label !== tier ? ` <span class="rank-reference">Wowhead ${safe(tier)}</span>` : ''}</small>
-              <p>${safe(note)}</p><div class="rank-source">${safe(item.source || `${item.price} 真幣兌換`)}</div>${routeButton(item)}
-              ${item.dungeon ? `<a class="evidence route-crosslink" href="index.html?dungeon=${item.dungeon}#gear-${id}">查看副本清單</a>` : ''}
-              ${solo ? `<a class="evidence route-crosslink" href="solo.html?spec=${spec}#route-${id}">${solo.group === 'prep' ? '可先單人做的前置' : '單人頁路線'}</a>` : ''}
-              ${item.price ? '<a class="evidence route-crosslink" href="index.html#tokens">查看真幣清單</a>' : ''}</div>
-            ${checkbox(item,state)}
-          </article>`;
-        }).join('')}</div>
-        ${group.tiger ? `<p class="rank-tip"><strong>Wowhead ${safe(group.tiger)}</strong> · 50 級以上的「猛虎」詞綴綠裝（of the Tiger）。可在拍賣場按部位搜尋，核對力量和敏捷。</p>` : ''}
-      </section>`).join('');
+        <div class="rank-rows">${rows.join('')}</div>
+      </section>`;
+    }).join('');
   }
   function render() {
     const state = progress();

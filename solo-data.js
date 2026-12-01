@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const {gear, comparisonGear, isHordeGear} = window.WOW_DATA;
   const wowhead = 'https://www.wowhead.com/forever/';
   const darkmoonGuide = wowhead + 'guide/darkmoon-faire-event-overview-guide';
   const darkmoonSteps = [
@@ -11,7 +12,7 @@
   const darkspearQueue = '到主城找戰場軍官，單排「暗矛群島」。進場後跟隊佔點、搶中央旗；也可在己方營地接戰場任務，交榮譽獎章換聲望。';
   const soloGear = [
     {
-      id:'theramore-gloves', slot:'手套', spec:'feral', method:'聲望商人',
+      id:'theramore-gloves', slot:'手套', spec:'feral', faction:'alliance', method:'聲望商人',
       source:'聯盟 · 暗矛群島 · 塞拉摩遠征軍崇拜', routeUrl:darkspearGuide,
       steps:[darkspearQueue,'塞拉摩遠征軍達崇拜後，到貧瘠之地北方城堡（約 63.4, 58.6）找 Bryanna Embreeze，用金幣買需要 60 級的版本（物品等級 65）。']
     },
@@ -52,7 +53,7 @@
       id:'idol-dream', slot:'神像', spec:'feral', method:'製作',
       source:'商人好感度買公式 → 營地秘法熔爐自製', routeUrl:wowhead + 'item=249529',
       steps:[
-        '交已填滿的補給箱累積 240 點商人好感度，並做工匠委託等任務，把補給陣營聲望升到尊敬。聯盟到赤脊山三岔路口找 Alynsia，部落到貧瘠之地十字路口附近找 Beneris 買公式。',
+        '交已填滿的補給箱累積 240 點商人好感度，並做工匠委託等任務，把杜洛塔補給陣營聲望升到尊敬。到貧瘠之地十字路口附近找 Beneris 買公式。',
         '角色需附魔 300、符文奧金棒及營地秘法熔爐。備大塊魔光碎片 2、強效不滅精華 4、幻影之塵 6、翠綠染料 8、洋紅染料 4、天藍染料 2、星木 4。',
         '可在拍賣場買秘法熔爐，在營火旁放置，或使用其他玩家放置的熔爐。成品拾取綁定，必須由你的德魯伊親手製作。'
       ]
@@ -84,16 +85,16 @@
     },
     {
       id:'bad-hat', slot:'頭部', spec:'resto', method:'野外精英任務',
-      source:'艾薩拉 · Deadliest Catch', routeUrl:wowhead + 'quest=89015',
+      source:'艾薩拉 · Deadliest Catch', routeUrl:wowhead + 'quest=91611',
       steps:[
-        '先學釣魚，完成艾薩拉的 Winter Frontier Fishery 等前置。部落在瓦羅莫克找 Kurll，聯盟在塔倫迪斯營地找 Berdun Cliffbrew。前置可在拍賣場買 10 份 Raw Winter Squid。',
+        '先學釣魚，到艾薩拉瓦羅莫克找 Kurll，完成 Winter Frontier Fishery 等前置。前置可在拍賣場買 10 份 Raw Winter Squid。',
         '接 Deadliest Catch 後，到艾薩拉北岸或南岸外的深水找 Mammoth Shark。可用水棲形態趕路，開打前留意呼吸、周圍巡邏及撤退路線。',
-        '這是精英挑戰。能單獨擊敗時，帶 Mammoth Shark Steak 回原 NPC，選劣化帽；打不過就找一位隊友。',
-        '部落任務資料見 Wowhead Forever 任務 91611。'
+        '這是精英挑戰。擊敗後帶 Mammoth Shark Steak 回 Kurll 處，選劣化帽。打不過就找一位隊友。'
       ]
     }
   ];
   window.WOW_DATA.soloGear = soloGear;
+  const soloItems = new Map([...gear, ...comparisonGear, ...soloGear].map(item => [item.id,item]));
   const reusableRoutes = {
     pvp: [
       'unstoppable-force','ice-barbed-spear','lifegiver','highlanders-leather-shoulders','defilers-leather-shoulders',
@@ -117,11 +118,11 @@
     },
     {
       id:'wildheart-bracers', specs:['feral','resto'], group:'market', place:'主城拍賣場 → T0.5 護腕前置',
-      steps:['野性之心護腕是裝備綁定，可在主城拍賣場找成品。自己打小怪的路線在通靈學院與斯坦索姆，安排到副本清單。','58 級起接任務。聯盟到鐵爐堡找德莉娜，再去冬泉谷打熊或霜刃豹，收 15 份血液樣本。部落到奧格瑪找莫克瓦爾，再去希利蘇斯打蜘蛛或蠍子，收 15 份毒液樣本。','帶樣本、野性之心護腕和 20 金回去交件，依專精選近戰版或治療版。']
+      steps:['野性之心護腕是裝備綁定，可在主城拍賣場找成品。自己打小怪的路線在通靈學院與斯坦索姆，安排到副本清單。','58 級起到奧格瑪找莫克瓦爾接任務，再去希利蘇斯打蜘蛛或蠍子，收 15 份毒液樣本。','帶樣本、野性之心護腕和 20 金回去交件，依專精選近戰版或治療版。']
     },
     {id:'timbermaw-tunic', group:'craft', place:'拍賣場成品或製皮代工 · 自刷圖樣需進黑喉要塞'},
     {id:'dawn-armor', group:'craft', place:'拍賣場成品或製皮代工 · 自刷圖樣需進厄運北'},
     {id:'mark-of-fordring', group:'prep', place:'東瘟疫之地可先接任務 · 中途需進斯坦索姆血色區'},
     ...Object.entries(reusableRoutes).flatMap(([group, ids]) => ids.map(id => ({id, group})))
-  ];
+  ].filter(route => isHordeGear(soloItems.get(route.id)));
 })();

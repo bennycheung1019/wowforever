@@ -1,6 +1,6 @@
 // Compare the tracked items by slot, using the linked Forever pre-raid guides.
 window.WOW_SLOT_ORDER = ['頭部','頸部','肩部','披風','胸部','護腕','手套','腰帶','腿部','腳部','戒指','飾品','主手','副手','雙手武器','神像'];
-window.WOW_RANK_LABEL = rank => rank === 1 ? '首選' : typeof rank === 'number' ? `第 ${rank} 選` : rank;
+window.WOW_RANK_LABEL = rank => ['首選','第 2 選','好用替代','其他選擇'][rank - 1];
 // The per-slot tables in Wowhead's Phase 1 Forever guides. Faction equivalents share the source tier.
 const wowheadTiers = {
   feral: {
@@ -18,15 +18,15 @@ window.WOW_GUIDE_TIERS = Object.fromEntries(Object.entries(wowheadTiers).map(([s
   new Map(Object.entries(tiers).flatMap(([tier, ids]) => ids.map(id => [id, tier])))
 ]));
 window.WOW_TIGER_SUFFIX = new Map([
-  ['頭部','Great'], ['頸部','Great'], ['披風','Great'], ['胸部','Great'], ['護腕','Great'],
-  ['手套','Great'], ['腳部','替代 BiS'], ['戒指','Great']
+  ['頭部',3], ['頸部',3], ['披風',3], ['胸部',3], ['護腕',3],
+  ['手套',3], ['腳部',2], ['戒指',3]
 ]);
 window.WOW_RANKINGS = {
   feral: [
     {slot:'雙手武器', items:[
       ['unstoppable-force',1,'貓德團本前攻略首選；奧山崇拜後購買。'],
-      ['ice-barbed-spear',2,'奧山贏一場後的任務選項，適合當過渡。'],
-      ['bonecrusher',2,'厄運西任務路線。對不死生物有額外攻強。']
+      ['ice-barbed-spear',3,'奧山勝場任務選項，適合當過渡。'],
+      ['bonecrusher',3,'厄運西任務路線。對不死生物有額外攻強。']
     ]},
     {slot:'頭部', items:[
       ['eye-rend',2,'黑石塔上層打雷德·黑手。想先靠副本換頭部時，優先刷這件，再做 T0.5。'],
@@ -34,20 +34,20 @@ window.WOW_RANKINGS = {
       ['mask-unforgiven',4,'斯坦索姆正門的不可寬恕者掉落，可先穿著過渡。']
     ]},
     {slot:'頸部', items:[['darkmoon-amulet',1,'Forever 團本前攻略首選；19 敏捷、10 力量。需要 1,200 張暗月獎券。']]},
-    {slot:'肩部', items:[['dark-warder',1,'這份副本清單中較強。'],['death-clutch',2,'過渡選擇。']]},
+    {slot:'肩部', items:[['dark-warder',1,'本站收錄的肩部首選，同時提供 11 力量和 17 敏捷。'],['death-clutch',2,'過渡選擇。']]},
     {slot:'披風', items:[['cape-black-baron',1,'這份清單中的首選。'],['blackveil',2,'先穿，等黑爵士的斗篷。'],['shadow-prowler',3,'較容易替換的過渡品。']]},
-    {slot:'胸部', items:[['tombstone','副本選擇','通靈學院的過渡胸甲。木喉外套和黎明護甲是攻略列出的製皮升級。']]},
-    {slot:'護腕', items:[['warpwood-bracers',1,'偏力量與敏捷；可和日蝕護腕的攻強比較。'],['bracers-eclipse',1,'同級替代，依其他部位屬性選。']]},
+    {slot:'胸部', items:[['tombstone',3,'通靈學院的過渡胸甲。木喉外套和黎明護甲是攻略列出的製皮升級。']]},
+    {slot:'護腕', items:[['warpwood-bracers',1,'本站並列首選之一。偏力量與敏捷；可和日蝕護腕的攻強比較。'],['bracers-eclipse',1,'本站並列首選之一。偏直接攻強，依其他部位屬性與這個部位的力量、敏捷比較。']]},
     {slot:'手套', items:[
       ['theramore-gloves',1,'聯盟的暗矛群島崇拜獎勵。11 力量、27 敏捷，與部落版本同屬性。'],
-      ['raider-gloves',1,'部落的暗矛群島崇拜獎勵。11 力量、27 敏捷，與聯盟版本同屬性。'],
+      ['raider-gloves',1,'暗矛群島崇拜獎勵，11 力量、27 敏捷。'],
       ['timbermaw-brawlers',2,'21 力量、14 敏捷。成品可交易，適合等戰場崇拜期間先穿。']
     ]},
     {slot:'腰帶', items:[['shifters-belt',1,'真幣目標；要與其他兌換品比較花費。']]},
     {slot:'腿部', items:[['warbear-woolies',1,'Forever 團本前攻略首選；28 力量、18 敏捷。可找製皮師或買成品。']]},
     {slot:'腳部', items:[['swiftwalker',1,'尾王房的茉艾拉／高階女祭司掉落。']]},
     {slot:'戒指', items:[['cutthroats-signet',1,'真幣戒指；兩個戒指欄可同時裝備。']]},
-    {slot:'飾品', items:[['blackhand-breadth',1,'穩定輸出選擇。'],['hand-justice','替代 BiS','與黑手飾物可同時裝備；實際收益視戰鬥而定。']]},
+    {slot:'飾品', items:[['blackhand-breadth',1,'穩定輸出選擇。'],['hand-justice',2,'與黑手飾物可同時裝備；實際收益視戰鬥而定。']]},
     {slot:'神像', items:[
       ['idol-dream',1,'Forever 團本前攻略首選；撕扯延長 2 秒。需要本人附魔 300。'],
       ['idol-ferocity',2,'黑石深淵首領掉落；爪擊和掃擊各少耗 2 點能量，適合常用這兩招時過渡。'],
@@ -88,9 +88,11 @@ window.WOW_RANKINGS = {
 // Set upgrades are evaluated in the context of the intended set bonus.
 (() => {
   const {pieces} = window.WOW_SET;
-  const {gear, comparisonGear, tokens} = window.WOW_DATA;
+  const {gear, comparisonGear, soloGear, tokens, isHordeGear} = window.WOW_DATA;
+  const trackedItems = [...gear, ...comparisonGear, ...tokens];
+  const hordeIds = new Set([...trackedItems, ...soloGear, ...window.WOW_SET.upgrades].filter(isHordeGear).map(item => item.id));
   const ranks = window.WOW_RANKINGS;
-  const tierOrder = {'BiS':0, '替代 BiS':1, 'Great':2, 'Great · 回魔':2};
+  const guideRanks = {'BiS':1, '替代 BiS':2, 'Great':3, 'Great · 回魔':3};
   for (const spec of ['resto','feral']) {
     for (const piece of pieces) {
       let group = ranks[spec].find(group => group.slot === piece.slot);
@@ -113,19 +115,26 @@ window.WOW_RANKINGS = {
       }
     }
     const tiers = window.WOW_GUIDE_TIERS[spec];
-    for (const item of [...gear, ...comparisonGear, ...tokens]) {
+    for (const item of trackedItems) {
       if (item.spec !== spec || !item.guideNote) continue;
       let group = ranks[spec].find(group => group.slot === item.slot);
       if (!group) {
         group = {slot:item.slot, items:[]};
         ranks[spec].push(group);
       }
-      const tier = tiers.get(item.id);
-      group.items.push([item.id, tier === 'BiS' ? 1 : tier, item.guideNote]);
+      group.items.push([item.id, guideRanks[tiers.get(item.id)], item.guideNote]);
     }
     for (const group of ranks[spec]) {
-      group.items.sort(([a],[b]) => (tierOrder[tiers.get(a)] ?? 3) - (tierOrder[tiers.get(b)] ?? 3));
+      const available = group.items.filter(([id]) => hordeIds.has(id));
+      const hasGuideFirst = available.some(([id]) => guideRanks[tiers.get(id)] === 1);
+      group.items = available.map(([id,rank,note]) => {
+        const guideRank = guideRanks[tiers.get(id)];
+        // When the guide's BiS is unlisted, keep the reasoned first picks among the items shown.
+        const isLocalFirst = rank === '四件目標' || (rank === 1 && !hasGuideFirst);
+        const fallbackRank = rank === 1 || rank === 2 ? rank : 4;
+        return [id, isLocalFirst ? 1 : guideRank ?? fallbackRank, note];
+      }).sort((a,b) => a[1] - b[1]);
     }
-    ranks[spec].sort((a,b) => window.WOW_SLOT_ORDER.indexOf(a.slot) - window.WOW_SLOT_ORDER.indexOf(b.slot));
+    ranks[spec] = ranks[spec].filter(group => group.items.length).sort((a,b) => window.WOW_SLOT_ORDER.indexOf(a.slot) - window.WOW_SLOT_ORDER.indexOf(b.slot));
   }
 })();

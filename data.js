@@ -1,5 +1,6 @@
 // Sources are Forever-specific guide pages, checked 2026-12-01.
 window.WOW_DATA = {
+  isHordeGear: item => item.faction !== 'alliance',
   sources: {
     feral: 'https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-dps',
     resto: 'https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear',
@@ -63,11 +64,10 @@ window.WOW_DATA = {
         "成品拾取綁定，由角色本人製作。"
       ]
     },
-    {"id": "beastslayers-trident", "slot": "雙手武器", "spec": "feral", "method": "任務", "source": "塑造者殿堂 · 陣營副本任務", "dungeon": "shapers", "priority": "medium", "certainty": "guide", "ref": "feral", "routeUrl": "https://www.wowhead.com/forever/quest=95925", "guideNote": "命中 1.6%；對野獸額外加攻強。",
+    {"id": "beastslayers-trident", "slot": "雙手武器", "spec": "feral", "method": "任務", "source": "塑造者殿堂 · 部落任務 The Dark Crystal", "dungeon": "shapers", "priority": "medium", "certainty": "guide", "ref": "feral", "routeUrl": "https://www.wowhead.com/forever/quest=95926", "guideNote": "命中 1.6%；對野獸額外加攻強。",
       "steps": [
-        "聯盟：55 級起到鐵爐堡探險者大廳找 Curator Thorius。做完 Panic at the Digsite 後接 Mapping the Way Forward。進副本帶著勘查工具，照任務追蹤在五個地標登錄。",
         "部落：55 級起到幽暗城皇家藥劑師協會找 Master Apothecary Faranell，接 The Dark Crystal（95926）。進副本的焦油坑，在 Achromatic Crystal 旁拾取 Drained Crystal Fragment。",
-        "回各自接任務的 NPC 交件，從獎勵選獵獸者三叉戟。"
+        "回幽暗城找 Faranell 交件，選獵獸者三叉戟。"
       ]
     },
     {"id": "behemoth-bones", "slot": "飾品", "spec": "feral", "method": "需求", "source": "黑喉要塞 · Blackmaw Behemoth", "dungeon": "blackmaw", "priority": "medium", "certainty": "guide", "ref": "feral", "guideNote": "Wowhead 推薦配裝飾品；常駐攻強 34。"},
@@ -121,28 +121,28 @@ window.WOW_DATA = {
   ],
   // Weapon targets shown in the comparison guide, including battleground and world sources.
   comparisonGear: [
-    {"id": "outlaws-collar", "slot": "頭部", "spec": "feral", "method": "製作", "source": "製皮 300；成品可交易，圖樣取得待確認", "routeUrl": "https://www.wowhead.com/forever/item=279302", "guideNote": "同屬頭部替代 BiS，想跳過 T0.5 可比較成品價格。",
+    {"id": "outlaws-collar", "slot": "頭部", "spec": "feral", "method": "製作", "source": "製皮 300；成品可交易，圖樣取得待確認", "routeUrl": "https://www.wowhead.com/forever/item=279302", "guideNote": "想跳過 T0.5 任務時可比較成品價格。",
       "steps": [
         "可先查拍賣場成品或問製皮師。圖樣來源仍待確認。",
         "已學圖樣的製皮師需準備 Malleable Essence of Nature 3、魔皮（Fel Hide）2、魔化皮革（Fel Leather）22。"
       ]
     },
-    {"id": "highlanders-leather-shoulders", "slot": "肩部", "spec": "feral", "method": "聲望商人", "source": "聯盟 · 阿拉希盆地 · 阿拉索聯軍崇拜", "guideNote": "聯盟版；與部落版本同定位。",
+    {"id": "highlanders-leather-shoulders", "faction": "alliance", "slot": "肩部", "spec": "feral", "method": "聲望商人", "source": "聯盟 · 阿拉希盆地 · 阿拉索聯軍崇拜", "guideNote": "聯盟版；與部落版本同定位。",
       "steps": [
         "單排阿拉希盆地並累積阿拉索聯軍聲望。到崇拜後，在阿拉希高地避難谷地找軍需官買 60 級皮甲肩。"
       ]
     },
-    {"id": "defilers-leather-shoulders", "slot": "肩部", "spec": "feral", "method": "聲望商人", "source": "部落 · 阿拉希盆地 · 污染者崇拜", "guideNote": "部落版；與聯盟版本同定位。",
+    {"id": "defilers-leather-shoulders", "slot": "肩部", "spec": "feral", "method": "聲望商人", "source": "部落 · 阿拉希盆地 · 污染者崇拜", "guideNote": "阿拉希盆地崇拜皮甲肩。",
       "steps": [
         "單排阿拉希盆地並累積污染者聲望。到崇拜後，在阿拉希高地落錘鎮附近找軍需官買 60 級皮甲肩。"
       ]
     },
-    {"id": "cloak-of-the-honor-guard", "slot": "披風", "spec": "feral", "method": "聲望商人", "source": "聯盟 · 阿拉索聯軍崇拜 · 避難谷地", "guideNote": "攻強 34；部落對應亡靈衛兵披風。",
+    {"id": "cloak-of-the-honor-guard", "faction": "alliance", "slot": "披風", "spec": "feral", "method": "聲望商人", "source": "聯盟 · 阿拉索聯軍崇拜 · 避難谷地", "guideNote": "攻強 34；部落對應亡靈衛兵披風。",
       "steps": [
         "單排阿拉希盆地。阿拉索聯軍達崇拜後，找避難谷地的軍需官買披風。"
       ]
     },
-    {"id": "deathguards-cloak", "slot": "披風", "spec": "feral", "method": "聲望商人", "source": "部落 · 污染者崇拜 · 落錘鎮附近", "guideNote": "攻強 34；聯盟對應榮譽衛士披風。",
+    {"id": "deathguards-cloak", "slot": "披風", "spec": "feral", "method": "聲望商人", "source": "部落 · 污染者崇拜 · 落錘鎮附近", "guideNote": "常駐攻強 34。",
       "steps": [
         "單排阿拉希盆地。污染者達崇拜後，找落錘鎮附近的軍需官買披風。"
       ]
@@ -152,9 +152,9 @@ window.WOW_DATA = {
         "可交易。拍賣場可用深怒護腕或 Deepfury Bracers 搜尋，沒有指定首領。"
       ]
     },
-    {"id": "panic-hands", "slot": "手套", "spec": "feral", "method": "野外精英任務", "source": "艾薩拉 · Deadliest Catch（兩陣營）", "routeUrl": "https://www.wowhead.com/forever/quest=89015", "guideNote": "13 力量和 13 敏捷；與劣化帽是同一任務的擇一獎勵。",
+    {"id": "panic-hands", "slot": "手套", "spec": "feral", "method": "野外精英任務", "source": "艾薩拉 · Deadliest Catch", "routeUrl": "https://www.wowhead.com/forever/quest=91611", "guideNote": "13 力量和 13 敏捷；與劣化帽是同一任務的擇一獎勵。",
       "steps": [
-        "先做艾薩拉的釣魚前置 Winter Frontier Fishery。聯盟找塔倫迪斯營地的 Berdun Cliffbrew，部落找瓦羅莫克的 Kurll（部落任務 91611）。",
+        "先到艾薩拉瓦羅莫克找 Kurll，做釣魚前置 Winter Frontier Fishery，再接 Deadliest Catch。",
         "到艾薩拉北岸或南岸外的深水打 Mammoth Shark，取肉後回原 NPC 選恐慌之手。精英不好打時可找隊友。"
       ]
     },
@@ -168,7 +168,7 @@ window.WOW_DATA = {
         "單排戰歌峽谷刷聲望。到崇拜後，在貧瘠之地找 Kelm Hargunth，購買 60 級皮甲腿。"
       ]
     },
-    {"id": "sentinels-leather-pants", "slot": "腿部", "spec": "feral", "method": "聲望商人", "source": "聯盟 · 戰歌峽谷 · 銀翼哨兵崇拜", "guideNote": "聯盟版；與部落版本同定位。",
+    {"id": "sentinels-leather-pants", "faction": "alliance", "slot": "腿部", "spec": "feral", "method": "聲望商人", "source": "聯盟 · 戰歌峽谷 · 銀翼哨兵崇拜", "guideNote": "聯盟版；與部落版本同定位。",
       "steps": [
         "單排戰歌峽谷刷聲望。到崇拜後，在梣谷找 Illiyana Moonblaze，購買 60 級皮甲腿。"
       ]
@@ -178,7 +178,7 @@ window.WOW_DATA = {
         "可買成品，或備硬甲皮 12、空氣精華 6、黑鑽石 4、熟化毛皮 2、符文線 4 找製皮師。"
       ]
     },
-    {"id": "protectors-band", "slot": "戒指", "spec": "feral", "method": "聲望商人", "source": "聯盟 · 戰歌峽谷 · 銀翼哨兵尊敬", "guideNote": "聯盟版；可搭配另一枚戒指。",
+    {"id": "protectors-band", "faction": "alliance", "slot": "戒指", "spec": "feral", "method": "聲望商人", "source": "聯盟 · 戰歌峽谷 · 銀翼哨兵尊敬", "guideNote": "聯盟版；可搭配另一枚戒指。",
       "steps": [
         "單排戰歌峽谷刷到銀翼哨兵尊敬，到梣谷找 Illiyana Moonblaze。確認是需求等級 58 的戒指。"
       ]
@@ -188,19 +188,19 @@ window.WOW_DATA = {
         "單排戰歌峽谷刷到戰歌偵察騎兵尊敬，到貧瘠之地找 Kelm Hargunth。確認是需求等級 58 的戒指。"
       ]
     },
-    {"id": "cleansed-vilebranch-medallion", "slot": "飾品", "spec": "feral", "method": "任務", "source": "聯盟 · 辛特蘭 · 拯救沙普比克", "routeUrl": "https://www.wowhead.com/forever/quest=2994", "guideNote": "森林和草原內的攻強加成為平時三倍。",
+    {"id": "cleansed-vilebranch-medallion", "faction": "alliance", "slot": "飾品", "spec": "feral", "method": "任務", "source": "聯盟 · 辛特蘭 · 拯救沙普比克", "routeUrl": "https://www.wowhead.com/forever/quest=2994", "guideNote": "森林和草原內的攻強加成為平時三倍。",
       "steps": [
         "接續聯盟沙普比克任務鏈。到辛特蘭辛薩羅頂部，打邪惡祭司海克斯（Vile Priestess Hexx）取鑰匙。",
         "到附近洞穴後方開籠救出沙普比克，再交任務領勳章。路上有成群精英；無法單刷時找隊友。"
       ]
     },
-    {"id": "rune-of-the-guard-captain", "slot": "飾品", "spec": "feral", "method": "任務", "source": "部落 · 辛特蘭 · 惡齒村衛兵隊長", "routeUrl": "https://www.wowhead.com/forever/quest=7862", "guideNote": "與聯盟勳章同定位；森林和草原加成更高。",
+    {"id": "rune-of-the-guard-captain", "slot": "飾品", "spec": "feral", "method": "任務", "source": "部落 · 辛特蘭 · 惡齒村衛兵隊長", "routeUrl": "https://www.wowhead.com/forever/quest=7862", "guideNote": "在森林和草原內的攻強加成為平時三倍。",
       "steps": [
         "到辛特蘭惡齒村找 Primal Torntusk 接 Job Opening: Guard Captain of Revantusk Village。",
         "到辛薩羅擊殺任務指定的四種邪枝怪，各 20 隻，再回村交任務。怪多且密集，單刷太慢時可組隊。"
       ]
     },
-    {"id": "highborne-research-tablet", "slot": "飾品", "spec": "feral", "method": "任務", "source": "聯盟 · 艾薩拉 · Your Final Reward", "routeUrl": "https://www.wowhead.com/forever/quest=89053", "guideNote": "觸發秘法傷害，對納迦和薩特加倍。",
+    {"id": "highborne-research-tablet", "faction": "alliance", "slot": "飾品", "spec": "feral", "method": "任務", "source": "聯盟 · 艾薩拉 · Your Final Reward", "routeUrl": "https://www.wowhead.com/forever/quest=89053", "guideNote": "觸發秘法傷害，對納迦和薩特加倍。",
       "steps": [
         "從 Making Contact 開始，接續完成薩莉亞（Saria）的高等精靈石板相關任務。",
         "到 Your Final Reward 跟隨薩莉亞，完成紀念碑事件並擊敗 Lady Sesspira，再交任務。"
@@ -208,13 +208,13 @@ window.WOW_DATA = {
     },
     {"id": "legionite-glaive", "slot": "雙手武器", "spec": "feral", "method": "製作", "source": "本人鍛造 300 · 補給陣營設計圖", "routeUrl": "https://www.foreverdb.app/en/forever/items/251471/plans-legionite-glaive", "guideNote": "命中 1%、攻強 54；適合已練鍛造的角色。",
       "steps": [
-        "到補給陣營營地查設計圖。聯盟到赤脊山找 Stondry Darkhammer，部落到貧瘠之地找 Gor’mak。資料庫列價為 120 點商人好感度，台服以商人視窗為準。",
+        "到貧瘠之地的杜洛塔補給營地找 Gor’mak 查設計圖。資料庫列價為 120 點商人好感度，台服以商人視窗為準。",
         "學會後由本人鍛造。準備 Legionite Bar 15、Heavy Thorium Bar 8、Azerothium Bar 10、Torbernite 4、Death Lotus 1。成品拾取綁定。"
       ]
     },
     {"id": "don-julios-band", "slot": "戒指", "spec": "feral", "method": "聲望商人", "source": "奧特蘭克山谷 · 己方聲望崇拜", "guideNote": "與真幣戒指可一起裝備，適合和無堅不摧之力一起刷聲望。",
       "steps": [
-        "可單排奧山，跟隊拿塔、墓地、礦坑等目標。雷矛衛隊（聯盟）／霜狼氏族（部落）達崇拜後，向奧特蘭克山脈己方軍需官用金幣買。"
+        "可單排奧山，跟隊拿塔、墓地、礦坑等目標。霜狼氏族達崇拜後，向奧特蘭克山脈的 Jekyll Flandring 用金幣買。"
       ]
     },
     {"id": "ring-of-natures-cycles", "slot": "戒指", "spec": "resto", "method": "任務", "source": "海加爾山 · Work Well Done", "routeUrl": "https://www.wowhead.com/forever/quest=93848", "guideNote": "精神 14、治療 20；在兩枚首選戒指到手前可用。",
@@ -231,7 +231,7 @@ window.WOW_DATA = {
     },
     {"id": "mystic-mushroom", "slot": "神像", "spec": "resto", "method": "製作", "source": "本人附魔 130 · 陣營補給商人", "routeUrl": "https://www.wowhead.com/forever/item=249476", "guideNote": "常駐精神提高 5%；適合看重續航的治療配置。",
       "steps": [
-        "交已填滿的補給箱累積 45 點商人好感度。聯盟到赤脊山三岔路口找 Alynsia，部落到貧瘠之地十字路口附近找 Beneris 買公式。",
+        "交已填滿的補給箱累積 45 點商人好感度。到貧瘠之地十字路口附近找 Beneris 買公式。",
         "準備小塊閃光碎片 1、強效魔法精華 2、奇異之塵 5、Red-speckled Mushroom 1，由本人製作。"
       ]
     },

@@ -6,7 +6,7 @@ const context = { window: {} };
 for (const file of ['data.js','item-details.js','sets.js','solo-data.js','acquisition.js','rankings.js']) {
   vm.runInNewContext(readFileSync(new URL(file, import.meta.url), 'utf8'), context);
 }
-const { gear, tokens, comparisonGear, soloGear, dungeons, sources } = context.window.WOW_DATA;
+const { gear, tokens, comparisonGear, soloGear, dungeons, sources, isHordeGear } = context.window.WOW_DATA;
 assert.equal(new Set(gear.map(item => item.id)).size, gear.length, '裝備 ID 重複');
 assert.equal(new Set(tokens.map(item => item.id)).size, tokens.length, '代幣 ID 重複');
 for (const item of gear) {
@@ -39,17 +39,26 @@ assert.equal(details['wildheart-vest'].id, 16706, '野性之心外衣 ID');
 for (const spec of ['feral','resto']) {
   const ranked = rankings[spec].flatMap(group => group.items.map(([id]) => id));
   assert.equal(new Set(ranked).size, ranked.length, `${spec} 排序有重複物品`);
-  for (const item of allItems.filter(item => item.spec === spec)) assert.ok(ranked.includes(item.id), `${spec} 缺少比較：${item.id}`);
+  for (const item of allItems.filter(item => item.spec === spec && isHordeGear(item))) assert.ok(ranked.includes(item.id), `${spec} 缺少比較：${item.id}`);
   const slots = rankings[spec].map(group => group.slot).join('、');
   assert.equal(slots, context.window.WOW_SLOT_ORDER.filter(slot => rankings[spec].some(group => group.slot === slot)).join('、'), `${spec} 部位順序錯誤`);
   assert.equal(rankings[spec][0].slot, '頭部');
   assert.equal(rankings[spec].at(-1).slot, '神像');
   for (const group of rankings[spec]) {
-    for (const [id] of group.items) assert.equal(itemsById.get(id)?.slot, group.slot, `排序物品部位錯誤：${id}`);
+    let previousRank = 0;
+    const hasGuideFirst = group.items.some(([id]) => context.window.WOW_GUIDE_TIERS[spec].get(id) === 'BiS');
+    for (const [id,rank] of group.items) {
+      assert.equal(itemsById.get(id)?.slot, group.slot, `排序物品部位錯誤：${id}`);
+      assert.ok(Number.isInteger(rank) && rank >= 1 && rank <= 4 && rank >= previousRank, `順位錯誤：${spec}/${id}`);
+      if (hasGuideFirst && context.window.WOW_GUIDE_TIERS[spec].get(id)?.startsWith('Great')) {
+        assert.equal(rank, 3, `Great 應排在首選與第 2 選之後：${id}`);
+      }
+      previousRank = rank;
+    }
   }
   for (const [id,tier] of context.window.WOW_GUIDE_TIERS[spec]) {
-    assert.ok(ranked.includes(id), `${spec} 缺少 Wowhead ${tier} 裝備：${id}`);
     const item = itemsById.get(id);
+    assert.equal(ranked.includes(id), isHordeGear(item), `${spec} 的 Wowhead ${tier} 裝備陣營錯誤：${id}`);
     assert.ok(item.source || item.price, `缺少 Wowhead 裝備取得來源：${id}`);
     assert.ok(item.itemUrl.startsWith('https://www.wowhead.com/forever/'), `物品來源版本錯誤：${id}`);
   }
@@ -57,7 +66,10 @@ for (const spec of ['feral','resto']) {
 assert.equal([...context.window.WOW_GUIDE_TIERS.feral.values()].filter(tier => tier === '替代 BiS' || tier === 'Great').length,45);
 assert.equal([...context.window.WOW_GUIDE_TIERS.resto.values()].filter(tier => tier.startsWith('Great')).length,16);
 assert.equal(context.window.WOW_TIGER_SUFFIX.size,8);
-assert.equal(context.window.WOW_TIGER_SUFFIX.get('腳部'),'替代 BiS');
+assert.equal(context.window.WOW_TIGER_SUFFIX.get('腳部'),2);
+assert.equal([1,2,3,4].map(context.window.WOW_RANK_LABEL).join(' → '),'首選 → 第 2 選 → 好用替代 → 其他選擇');
+assert.equal(rankings.feral.find(group => group.slot === '雙手武器').items.map(([id,rank]) => `${id}:${rank}`).join(' '),
+  'unstoppable-force:1 legionite-glaive:2 ice-barbed-spear:3 bonecrusher:3 beastslayers-trident:3');
 assert.match(itemsById.get('darkmoon-card-blue-dragon').source,/尚未開放/);
 for (const [id,dungeon,method] of [
   ['grand-crusader-hammer','strath','需求'], ['hammer-grace','brd','寶箱'],
@@ -85,8 +97,8 @@ for (const route of soloRoutes) {
 const addedGear = allItems.filter(item => item.guideNote);
 assert.equal(addedGear.length, 38);
 assert.equal(addedGear.filter(item => item.dungeon).length, 14);
-assert.equal(addedGear.filter(item => soloById.has(item.id)).length, 25);
-for (const item of addedGear) {
+assert.equal(addedGear.filter(item => soloById.has(item.id)).length, 19);
+for (const item of addedGear.filter(isHordeGear)) {
   assert.ok(item.dungeon || soloById.has(item.id) || item.price || item.source.includes('尚未開放'), `缺少取得路線：${item.id}`);
 }
 assert.equal(soloById.get('mark-of-fordring')?.group,'prep');
@@ -102,7 +114,18 @@ for (const [slot,id] of [['頭部','eye-rend'], ['手套','timbermaw-brawlers']]
   assert.equal(group.items[0][1], 1, `貓德${slot}缺少首選`);
   assert.equal(group.items.find(([,rank]) => rank === 2)?.[0], id, `貓德${slot}第 2 選缺漏`);
 }
-assert.equal(details['theramore-gloves'].id, 271948, '聯盟手套須為 60 級版本');
+const allianceOnly = [
+  'theramore-gloves', 'highlanders-leather-shoulders', 'cloak-of-the-honor-guard',
+  'sentinels-leather-pants', 'protectors-band', 'cleansed-vilebranch-medallion', 'highborne-research-tablet'
+];
+assert.equal(allItems.filter(item => !isHordeGear(item)).length, allianceOnly.length);
+for (const id of allianceOnly) {
+  assert.equal(isHordeGear(itemsById.get(id)), false, `缺少聯盟限定標示：${id}`);
+  assert.ok(!soloById.has(id), `單人頁顯示聯盟限定裝備：${id}`);
+  assert.ok(!Object.values(rankings).some(groups => groups.some(group => group.items.some(([itemId]) => itemId === id))));
+}
+assert.equal(soloById.get('raider-gloves')?.group, 'pvp');
+assert.equal(rankings.feral.find(group => group.slot === '手套').items[0][0], 'raider-gloves');
 assert.equal(details['raider-gloves'].id, 272099, '部落手套須為 60 級版本');
 for (const id of ['unstoppable-force','ice-barbed-spear','lifegiver']) {
   assert.ok(context.window.WOW_SOLO_ROUTES.some(route => route.id === id && route.group === 'pvp'));

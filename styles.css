@@ -76,7 +76,7 @@
 }
 .page-tabs a:hover,.page-tabs a:focus-visible {color:var(--text);background:#25382a}
 .page-tabs a[aria-current="page"] {border-bottom-color:var(--gold);color:#ffe0a1;background:#263428}
-.sidebar {top:54px;height:calc(100vh - 54px)}
+.sidebar {top:54px;height:calc(100vh - 54px);overflow-y:auto}
 .gear-panel,.gear-panel tr,.token-panel,.rank-card,.rank-row,.weapon-guide,.set-guide,.solo-card {scroll-margin-top:68px}
 .skip:focus {z-index:60}
 .loot-tag {display:inline-block;margin:.3rem .4rem .05rem 0;padding:.14rem .42rem;border-radius:4px;font-size:.76rem;font-weight:650}
@@ -109,6 +109,6 @@
 @media(max-width:780px) {
   .page-tabs {gap:0;padding:0 7px}
   .page-tabs a {justify-content:center;text-align:center;padding:0 8px;flex:1;font-size:.83rem}
-  .sidebar {top:auto;height:auto}
+  .sidebar {top:auto;height:auto;overflow:visible}
   .solo-cards {grid-template-columns:1fr}
 }

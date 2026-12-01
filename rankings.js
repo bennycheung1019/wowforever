@@ -8,12 +8,21 @@ window.WOW_RANKINGS = {
       ['ice-barbed-spear',2,'奧山贏一場後的任務選項，適合當過渡。'],
       ['bonecrusher',2,'厄運西任務路線。對不死生物有額外攻強。']
     ]},
-    {slot:'頭部', items:[['eye-rend',1,'穩定的貓德副本首選。'],['ghostshroud',2,'雷德之眼未到手時可用。'],['mask-unforgiven',3,'過渡選擇。']]},
+    {slot:'頭部', items:[
+      ['eye-rend',2,'黑石塔上層打雷德·黑手。想先靠副本換頭部時，優先刷這件，再做 T0.5。'],
+      ['ghostshroud',3,'黑石深淵七賢之箱。雷德之眼未到手時可用。'],
+      ['mask-unforgiven',4,'斯坦索姆正門的不可寬恕者掉落，可先穿著過渡。']
+    ]},
     {slot:'頸部', items:[['darkmoon-amulet',1,'Forever 團本前攻略首選；19 敏捷、10 力量。需要 1,200 張暗月獎券。']]},
     {slot:'肩部', items:[['dark-warder',1,'這份副本清單中較強。'],['death-clutch',2,'過渡選擇。']]},
     {slot:'披風', items:[['cape-black-baron',1,'這份清單中的首選。'],['blackveil',2,'先穿，等黑爵士的斗篷。'],['shadow-prowler',3,'較容易替換的過渡品。']]},
     {slot:'胸部', items:[['tombstone',1,'本清單僅收錄一件；對照完整攻略再決定最終裝備。']]},
     {slot:'護腕', items:[['warpwood-bracers',1,'偏力量與敏捷；可和日蝕護腕的攻強比較。'],['bracers-eclipse',1,'同級替代，依其他部位屬性選。']]},
+    {slot:'手套', items:[
+      ['theramore-gloves',1,'聯盟的暗矛群島崇拜獎勵。11 力量、27 敏捷，與部落版本同屬性。'],
+      ['raider-gloves',1,'部落的暗矛群島崇拜獎勵。11 力量、27 敏捷，與聯盟版本同屬性。'],
+      ['timbermaw-brawlers',2,'21 力量、14 敏捷。成品可交易，適合等戰場崇拜期間先穿。']
+    ]},
     {slot:'腰帶', items:[['shifters-belt',1,'真幣目標；要與其他兌換品比較花費。']]},
     {slot:'腿部', items:[['warbear-woolies',1,'Forever 團本前攻略首選；28 力量、18 敏捷。可找製皮師或買成品。']]},
     {slot:'腳部', items:[['swiftwalker',1,'尾王房的茉艾拉／高階女祭司掉落。']]},
@@ -74,7 +83,7 @@ window.WOW_RANKINGS = {
         : isHead && spec === 'feral' ? 'Forever 攻略列為純輸出首選；雷德之眼是任務完成前的實用選擇。'
         : isHead ? '本站收錄的恢復德頭部首選；Forever 攻略的全榜首選為生命頭冠（Living Crown）。'
         : '套裝任務可取得的專精版本，依目前散件與套裝效果決定是否穿用。';
-      const row = [piece[spec],isRestoTarget ? '四件目標' : isHead ? spec === 'feral' ? '攻略 BiS' : 1 : '套裝選項',note];
+      const row = [piece[spec],isRestoTarget ? '四件目標' : isHead ? 1 : '套裝選項',note];
       if (isRestoTarget || isHead) group.items.unshift(row);
       else group.items.push(row);
       if ((spec === 'resto' || piece.base === 'wildheart-bracers') && !group.items.some(([id]) => id === piece.base)) {

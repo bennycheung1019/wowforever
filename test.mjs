@@ -63,6 +63,13 @@ for (const route of context.window.WOW_SOLO_ROUTES) {
   }
 }
 assert.equal(rankings.feral.find(group => group.slot === '神像').items[0][0], 'idol-dream');
+for (const [slot,id] of [['頭部','eye-rend'], ['手套','timbermaw-brawlers']]) {
+  const group = rankings.feral.find(group => group.slot === slot);
+  assert.equal(group.items[0][1], 1, `貓德${slot}缺少首選`);
+  assert.equal(group.items.find(([,rank]) => rank === 2)?.[0], id, `貓德${slot}第 2 選缺漏`);
+}
+assert.equal(details['theramore-gloves'].id, 271948, '聯盟手套須為 60 級版本');
+assert.equal(details['raider-gloves'].id, 272099, '部落手套須為 60 級版本');
 for (const id of ['unstoppable-force','ice-barbed-spear','lifegiver']) {
   assert.ok(context.window.WOW_SOLO_ROUTES.some(route => route.id === id && route.group === 'pvp'));
   assert.ok(itemsById.get(id).steps.some(step => step.includes('獨自')));

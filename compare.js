@@ -96,7 +96,7 @@
           const item = items.get(id);
           const label = window.WOW_RANK_LABEL(rank);
           return `<article id="item-${id}" class="rank-row ${isOwned(item,state) ? 'is-owned' : ''}">
-            <div class="rank-position ${rank === 1 || rank === '四件目標' || rank === '攻略 BiS' ? 'first' : ''}">${safe(label)}</div>
+            <div class="rank-position ${rank === 1 || rank === '四件目標' ? 'first' : ''}">${safe(label)}</div>
             <div class="rank-item">${itemButton(item)}<small>${safe(item.original)}</small>
               <p>${safe(note)}</p><div class="rank-source">${safe(item.source || `${item.price} 真幣兌換`)}</div>${routeButton(item)}
               ${soloIds.has(id) ? `<a class="evidence route-crosslink" href="solo.html?spec=${spec}#route-${id}">單人取得路線</a>` : ''}</div>

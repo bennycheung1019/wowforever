@@ -8,7 +8,28 @@
     '馬戲團開放時，每 10 份蠍血交給 Yebb Neblegear 換 20 張獎券。也可每 8 個厚重砂輪交給 Kerri Hicks 換 20 張。先試交一批，確認角色可接續交件再大量收材料。'
   ];
   const exchangeDarkmoon = '存到 1,200 張獎券後，找 Gelvas Grimegate 換裝。馬戲團在艾爾文森林（41.5, 68.9）或莫高雷（37.3, 37.7）輪替，出門前看遊戲內行事曆。';
+  const darkspearGuide = 'https://worldofwarcraft.blizzard.com/en-us/news/24307308/battle-for-the-darkspear-islands-in-world-of-warcraft-forever';
+  const darkspearQueue = '到主城找戰場軍官，單排「暗矛群島」。進場後跟隊佔點、搶中央旗；也可在己方營地接戰場任務，交榮譽獎章換聲望。';
   const soloGear = [
+    {
+      id:'theramore-gloves', slot:'手套', spec:'feral', method:'聲望商人',
+      source:'聯盟 · 暗矛群島 · 塞拉摩遠征軍崇拜', routeUrl:darkspearGuide,
+      steps:[darkspearQueue,'塞拉摩遠征軍達崇拜後，到貧瘠之地北方城堡（約 63.4, 58.6）找 Bryanna Embreeze，用金幣買需要 60 級的版本（物品等級 65）。']
+    },
+    {
+      id:'raider-gloves', slot:'手套', spec:'feral', method:'聲望商人',
+      source:'部落 · 暗矛群島 · 暗矛劫掠者崇拜', routeUrl:darkspearGuide,
+      steps:[darkspearQueue,'暗矛劫掠者達崇拜後，到貧瘠之地棘齒城北方（約 65.0, 34.6）找 Creeg Bothunk，用金幣買需要 60 級的版本（物品等級 65）。']
+    },
+    {
+      id:'timbermaw-brawlers', slot:'手套', spec:'feral', method:'製作',
+      source:'木喉要塞圖樣 · 製皮或拍賣場', routeUrl:wowhead + 'item=19327',
+      steps:[
+        '可直接在主城拍賣場找木喉作戰手套（Timbermaw Brawlers），也可備料找已學圖樣的製皮師代工。',
+        '備魔化皮 8、強力魔精（Powerful Mojo）6、生命精華 6、熟化毛皮 2、鐵網蛛絲 2。',
+        '若要自製，將製皮練到 295、木喉要塞聲望升到崇敬，再到費伍德森林北端的木喉隧道找 Meilosh 買圖樣。'
+      ]
+    },
     {
       id:'darkmoon-amulet', slot:'頸部', spec:'feral', method:'活動兌換',
       source:'希利蘇斯刷蠍血 → 暗月馬戲團', routeUrl:darkmoonGuide,
@@ -78,7 +99,7 @@
   window.WOW_SOLO_ROUTES = [
     ...soloGear.map(item => ({
       id:item.id,
-      group:({'活動兌換':'event','製作':'craft','世界掉落':'market','野外精英任務':'elite'})[item.method],
+      group:({'活動兌換':'event','製作':'craft','世界掉落':'market','野外精英任務':'elite','聲望商人':'pvp'})[item.method],
       place:item.source
     })),
     {

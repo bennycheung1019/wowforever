@@ -1,35 +1,114 @@
 (() => {
   'use strict';
-  const {gear, tokens, dungeons} = window.WOW_DATA;
+  const {gear, tokens} = window.WOW_DATA;
+  const {pieces, stages, upgrades} = window.WOW_SET;
   const ranks = window.WOW_RANKINGS;
-  const ids = window.WOW_ITEM_IDS;
-  const items = new Map([...gear, ...tokens].map(item => [item.id, item]));
+  const {item:itemButton, route:routeButton} = window.WOW_POPUP;
+  const items = new Map([...gear, ...tokens, ...upgrades].map(item => [item.id, item]));
   const storageKey = 'wowforever-druid-progress-v1';
   const $ = id => document.getElementById(id);
-  const params = new URLSearchParams(location.search);
-  let spec = params.get('spec') === 'resto' ? 'resto' : 'feral';
-  function escapeHtml(value) { return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
-  function progress() { const fresh = () => ({version:1, owned:[], purchased:[], selected:tokens.filter(item => item.recommended).map(item => item.id), coinHeld:0}); try { const s = JSON.parse(localStorage.getItem(storageKey)); return s?.version === 1 && Array.isArray(s.owned) && Array.isArray(s.purchased) && Array.isArray(s.selected) ? s : fresh(); } catch { return fresh(); } }
-  function isOwned(item, state) { return item.price ? state?.purchased?.includes(item.id) : state?.owned?.includes(item.id); }
-  function setOwned(item, owned) { const s = progress(); const key = item.price ? 'purchased' : 'owned'; s[key] = owned ? [...new Set([...s[key], item.id])] : s[key].filter(id => id !== item.id); try { localStorage.setItem(storageKey, JSON.stringify(s)); } catch {} }
-  function source(item) { return item.price ? `${item.price} 真幣兌換` : `${dungeons.find(d => d.id === item.dungeon)?.name || ''} · ${item.source}`; }
-  function render() {
+  let spec = new URLSearchParams(location.search).get('spec') === 'resto' ? 'resto' : 'feral';
+
+  const safe = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  function progress() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (saved?.version === 1 && ['owned','purchased','selected'].every(key => Array.isArray(saved[key]))) return saved;
+    } catch {}
+    return {version:1, owned:[], purchased:[], selected:tokens.filter(item => item.recommended).map(item => item.id), coinHeld:0};
+  }
+  function isOwned(item, state) { return state[item.price ? 'purchased' : 'owned'].includes(item.id); }
+  function setOwned(item, owned) {
+    const state = progress();
+    const key = item.price ? 'purchased' : 'owned';
+    state[key] = owned ? [...new Set([...state[key], item.id])] : state[key].filter(id => id !== item.id);
+    try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+  }
+  function checkbox(item, state) {
+    const label = item.price ? '已兌換' : '已取得';
+    return `<label class="rank-owned"><input type="checkbox" data-owned="${item.id}" aria-label="${safe(item.name)} ${label}" ${isOwned(item,state) ? 'checked' : ''}><span>${label}</span></label>`;
+  }
+
+  function renderSet(state) {
+    const targetCount = pieces.filter(piece => piece.goal === '四件目標' && isOwned(items.get(piece.resto),state)).length;
+    $('setSummary').textContent = `恢復德目標 ${targetCount} / 4`;
+    $('setGuide').innerHTML = `
+      <p><strong>恢復德穿護腕、手套、肩、腳</strong>。3 件每 5 秒回 8 點法力，4 件施法有機率回 200 點法力。
+        治療版腿可替換護腕。要走到第三階段，先備齊前 6 件 T0，包含要交的腰帶和腿；頭、胸在第四階段。</p>
+      <p>交裝備前先選好專精版本。恢復德選治療版，貓德選近戰版。交件會消耗 T0；有重複品時先放銀行。</p>
+      <div class="set-rows">
+        ${pieces.map(piece => {
+          const base = items.get(piece.base);
+          const upgrade = items.get(piece[spec]);
+          return `<article class="set-row">
+            <div><strong>${piece.slot}</strong><small class="set-goal">${piece.goal}</small></div>
+            <div>${itemButton(base)}<p>${safe(base.source)}</p>${checkbox(base,state)}</div>
+            <div>${itemButton(upgrade)}<p>${safe(upgrade.source)} · ${spec === 'resto' ? '治療版' : '近戰版'}</p>${routeButton(upgrade)}${checkbox(upgrade,state)}</div>
+          </article>`;
+        }).join('')}
+      </div>
+      <div class="set-stages">
+        ${Object.values(stages).map(stage => `<details><summary>${safe(stage.title)}</summary><ol>${stage.steps.map(step => `<li>${safe(step)}</li>`).join('')}</ol></details>`).join('')}
+      </div>
+      <div class="source-links"><a href="${window.WOW_DATA.sources.sets}" target="_blank" rel="noopener noreferrer">Forever 套裝任務攻略</a><a href="https://www.wowhead.com/forever/item-set=1667" target="_blank" rel="noopener noreferrer">T0.5 套裝效果與變體</a></div>`;
+  }
+
+  function renderRankings(state) {
     const query = $('compareSearch').value.trim().toLocaleLowerCase();
     const ownedOnly = $('compareOwnedOnly').checked;
-    const state = progress();
-    document.querySelectorAll('[data-spec]').forEach(button => { button.classList.toggle('active', button.dataset.spec === spec); button.setAttribute('aria-pressed', button.dataset.spec === spec); });
-    const groups = ranks[spec].filter(group => group.items.length).map(group => ({...group, visible:group.items.filter(([id]) => { const item = items.get(id); return item && (!ownedOnly || isOwned(item,state)) && (!query || [item.name,item.original,group.slot,item.source].filter(Boolean).join(' ').toLocaleLowerCase().includes(query)); })})).filter(group => group.visible.length);
-    $('slotNav').innerHTML = ranks[spec].filter(group => group.items.length).map(group => `<a href="#slot-${encodeURIComponent(group.slot)}">${escapeHtml(group.slot)}<span>${group.items.length}</span></a>`).join('');
-    $('compareCount').textContent = `${groups.reduce((sum,g) => sum + g.visible.length,0)} 件裝備`;
+    document.querySelectorAll('[data-spec]').forEach(button => {
+      const active = button.dataset.spec === spec;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', active);
+    });
+    const groups = ranks[spec].map(group => ({
+      ...group,
+      visible:group.items.filter(([id]) => {
+        const item = items.get(id);
+        return (!ownedOnly || isOwned(item,state))
+          && (!query || [item.name,item.original,group.slot,item.source].join(' ').toLocaleLowerCase().includes(query));
+      })
+    })).filter(group => group.visible.length);
+    $('slotNav').innerHTML = groups.map(group => `<a href="#slot-${encodeURIComponent(group.slot)}">${safe(group.slot)}<span>${group.visible.length}</span></a>`).join('');
+    $('compareCount').textContent = `${groups.reduce((sum,group) => sum + group.visible.length,0)} 件裝備`;
     $('compareEmpty').hidden = groups.length > 0;
-    $('rankingGrid').innerHTML = groups.map(group => `<section class="rank-card" id="slot-${escapeHtml(group.slot)}"><header><div><span class="rank-slot-icon">◈</span><h2>${escapeHtml(group.slot)}</h2></div><small>${group.visible.length} 件</small></header><div class="rank-rows">${group.visible.map(([id,rank,note]) => { const item=items.get(id); const owned=isOwned(item,state); const wowId=ids[id]; const label=escapeHtml(item.name); return `<article class="rank-row ${owned?'is-owned':''}"><div class="rank-position ${rank===1?'first':''}">${rank===1?'首選':`第 ${rank} 選`}</div><div class="rank-item"><a class="wow-item" href="https://www.wowhead.com/forever/item=${wowId}" target="_blank" rel="noopener noreferrer" title="查看 Forever 物品屬性：${label}">${label}</a>${item.original ? `<small>${escapeHtml(item.original)}</small>` : '<small>台服譯名待核</small>'}<p>${escapeHtml(note)}</p><div class="rank-source">${escapeHtml(source(item))}</div></div><label class="rank-owned"><input type="checkbox" data-owned="${id}" ${owned?'checked':''}><span>${item.price?'已兌換':'已取得'}</span></label></article>`; }).join('')}</div></section>`).join('');
-    if (window.WH?.Tooltips?.refreshLinks) window.WH.Tooltips.refreshLinks();
-    else if (window.$WowheadPower?.refreshLinks) window.$WowheadPower.refreshLinks();
+    $('rankingGrid').innerHTML = groups.map(group => `
+      <section class="rank-card" id="slot-${safe(group.slot)}">
+        <header><h2>${safe(group.slot)}</h2><small>${group.visible.length} 件</small></header>
+        <div class="rank-rows">${group.visible.map(([id,rank,note]) => {
+          const item = items.get(id);
+          const label = rank === 1 ? '首選' : typeof rank === 'number' ? `第 ${rank} 選` : rank;
+          return `<article class="rank-row ${isOwned(item,state) ? 'is-owned' : ''}">
+            <div class="rank-position ${rank === 1 || rank === '四件目標' ? 'first' : ''}">${safe(label)}</div>
+            <div class="rank-item">${itemButton(item)}<small>${safe(item.original)}</small>
+              <p>${safe(note)}</p><div class="rank-source">${safe(item.source || `${item.price} 真幣兌換`)}</div>${routeButton(item)}</div>
+            ${checkbox(item,state)}
+          </article>`;
+        }).join('')}</div>
+      </section>`).join('');
   }
-  window.addEventListener('load', render);
-  document.querySelectorAll('[data-spec]').forEach(button => button.addEventListener('click', () => { spec = button.dataset.spec; history.replaceState(null,'',`?spec=${spec}`); render(); }));
-  $('compareSearch').addEventListener('input',render);
-  $('compareOwnedOnly').addEventListener('change',render);
-  $('rankingGrid').addEventListener('change',event => { const id=event.target.dataset.owned; if (!id) return; setOwned(items.get(id),event.target.checked); render(); });
+  function render() {
+    const state = progress();
+    renderSet(state);
+    renderRankings(state);
+  }
+  document.querySelectorAll('[data-spec]').forEach(button => button.addEventListener('click', () => {
+    spec = button.dataset.spec;
+    history.replaceState(null,'',`?spec=${spec}${location.hash}`);
+    render();
+  }));
+  $('compareSearch').addEventListener('input', () => renderRankings(progress()));
+  $('compareOwnedOnly').addEventListener('change', () => renderRankings(progress()));
+  document.querySelector('main').addEventListener('change', event => {
+    const id = event.target.dataset.owned;
+    if (!id) return;
+    setOwned(items.get(id),event.target.checked);
+    render();
+  });
+  function openSetFromLink() {
+    if (location.hash === '#druid-set') $('druid-set').open = true;
+  }
+  addEventListener('hashchange', openSetFromLink);
   render();
+  openSetFromLink();
 })();

@@ -8,10 +8,12 @@
   <title>依部位比較裝備｜WoW Forever 德魯伊</title>
   <link rel="stylesheet" href="styles.css">
   <script src="data.js" defer></script>
+  <script src="item-details.js" defer></script>
+  <script src="sets.js" defer></script>
+  <script src="acquisition.js" defer></script>
+  <script src="item-popup.js" defer></script>
   <script src="rankings.js" defer></script>
   <script src="compare.js" defer></script>
-  <script>const whTooltips = {colorLinks: false, iconizeLinks: true, iconSize: 'small', renameLinks: false};</script>
-  <script src="https://wow.zamimg.com/js/tooltips.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至部位比較</a>
@@ -21,15 +23,20 @@
       <a class="side-link" href="index.html">返回副本 Need 清單</a>
       <div class="side-label">選擇專精</div>
       <div class="spec-switch" aria-label="專精切換"><button type="button" data-spec="feral">貓德 DPS</button><button type="button" data-spec="resto">恢復德</button></div>
+      <a class="side-link" href="#druid-set">T0／T0.5 套裝路線</a>
       <div class="side-label">快速跳到部位</div>
       <nav id="slotNav" class="slot-nav" aria-label="裝備部位"></nav>
-      <div class="side-note"><span class="note-icon">◈</span><p>每個部位只比較本站追蹤的裝備。<br><strong>相同名次</strong>代表用途不同或難分高下。</p></div>
+      <div class="side-note"><span class="note-icon">◈</span><p>每個部位比較本站的散件與套裝目標。<br><strong>相同名次</strong>代表用途不同或難分高下。</p></div>
     </aside>
     <main id="main" class="main">
       <header class="topbar"><div class="eyebrow">WOW FOREVER <span>/</span> 台服 Lv60</div><a class="topbar-back" href="index.html">副本清單</a></header>
-      <section class="compare-hero"><div class="kicker">裝備選擇指南</div><h1>同一部位，<em>哪件更適合你？</em></h1><p>先選專精，再看各部位的順序、用途和你已取得的裝備。把滑鼠停在物品名稱上看 Forever 屬性；手機輕觸名稱。</p></section>
+      <section class="compare-hero"><div class="kicker">裝備選擇指南</div><h1>同一部位，<em>哪件更適合你？</em></h1><p>先選專精，再看各部位的順序、用途和你已取得的裝備。停留或點按物品名稱看繁中屬性，選「查看步驟」可讀取任務或召喚流程。</p></section>
       <div class="compare-toolbar"><div class="spec-switch mobile-spec" aria-label="專精切換"><button type="button" data-spec="feral">貓德 DPS</button><button type="button" data-spec="resto">恢復德</button></div><label class="search-wrap compare-search"><span aria-hidden="true">⌕</span><input id="compareSearch" type="search" placeholder="搜尋裝備或部位…" autocomplete="off"><span class="sr-only">搜尋裝備或部位</span></label><label class="check-filter"><input id="compareOwnedOnly" type="checkbox"> 只看已取得</label><span id="compareCount" class="compare-count"></span></div>
-      <div class="compare-notice"><strong>排序怎麼看</strong><p>「第 1 選」只表示<strong>本站清單內</strong>較推薦的選擇，不代表全版本 BiS。相同名次可依戰鬥長短、回魔、套裝效果和其他裝備調整。戒指、飾品可各裝兩件；主手＋副手要與雙手武器整組比較。來源是 Wowhead Forever 專精指南；屬性以目前遊戲內為準。</p></div>
+      <div class="compare-notice"><strong>排序怎麼看</strong><p>散件順序以<strong>本站追蹤範圍</strong>為準。「四件目標」以套裝效果評估。相同名次可依戰鬥長短、回魔、套裝效果和其他裝備調整。戒指、飾品可各裝兩件；主手＋副手要與雙手武器整組比較。來源是 Wowhead Forever 專精指南；屬性以目前遊戲內為準。</p></div>
+      <details id="druid-set" class="panel set-guide">
+        <summary><strong>野性之心 T0 → 野獸之心 T0.5</strong><span id="setSummary"></span></summary>
+        <div id="setGuide"></div>
+      </details>
       <div id="rankingGrid" class="ranking-grid"></div>
       <div id="compareEmpty" class="empty" hidden>找不到符合條件的裝備。</div>
       <section class="compare-sources"><h2>比較依據</h2><p>依 Wowhead Forever 德魯伊專精攻略整理本站追蹤物品間的相對選擇。MetaForge、MetaBot 用於查核繁中名稱及版本差異。這份順序不等於逐件模擬；近期版本調整過平靜力場等物品，遇到差異請以遊戲內提示框為準。</p><div class="source-links"><a href="https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-dps" target="_blank" rel="noopener noreferrer">貓德攻略</a><a href="https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear" target="_blank" rel="noopener noreferrer">恢復德攻略</a><a href="https://metaforge.app/wow-forever/zh-tw/database/items" target="_blank" rel="noopener noreferrer">MetaForge</a><a href="https://metabot.gg/zh_TW/wow-forever/items" target="_blank" rel="noopener noreferrer">MetaBot</a></div></section>

@@ -61,18 +61,3 @@ window.WOW_DATA = {
     {id:'drape-recovery',name:'Drape of Recovery',slot:'披風',spec:'resto',price:75,recommended:false,ref:'resto'}
   ]
 };
-
-// Item links checked against the corresponding Wowhead Forever guide item pages.
-window.WOW_ITEM_IDS = {
-  'cape-black-baron':13340, 'animated-chain':18723, 'robes-exalted':13346, 'devout-skirt':16694,
-  'archivist-cape':13386, 'gift-elven-magi':13360, 'band-mending':22334, 'wildheart-gloves':16717,
-  'mask-unforgiven':13404, 'scarlet-mantle':22405, 'dark-warder':22241, 'swiftwalker':12553,
-  'blackveil':11626, 'ghostshroud':11925, 'hand-justice':11815, 'second-wind':11819,
-  'exalted-hands':12554, 'eye-rend':12587, 'blackhand-breadth':13965, 'shadow-prowler':22269,
-  'faith-healer':22247, 'bleak-howler':13208, 'ogreseer-boots':13282, 'tombstone':13944,
-  'death-clutch':14503, 'heart-fiend':13960, 'soulwoven':276072, 'staff-metanoia':22394,
-  'penelope-rose':15805, 'warpwood-bracers':270124, 'royal-seal':18470, 'mindtap':18371,
-  'bracers-eclipse':18375, 'emerald-ring':18395, 'gloves-restoration':18309,
-  'serenity':272439, 'blessed-band':272407, 'idol-synthesis':272429,
-  'shifters-belt':272396, 'cutthroats-signet':272408, 'drape-recovery':272413
-};

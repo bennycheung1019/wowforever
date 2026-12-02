@@ -1,13 +1,13 @@
 (() => {
   'use strict';
-  const {gear, comparisonGear, soloGear, tokens} = window.WOW_DATA;
+  const {gear, comparisonGear, soloGear} = window.WOW_DATA;
   const routes = window.WOW_SOLO_ROUTES;
   const ranks = Object.fromEntries(Object.entries(window.WOW_RANKINGS).map(([spec,groups]) => [spec,
     new Map(groups.flatMap(group => group.items.map(([id,rank]) => [id,rank])))
   ]));
   const items = new Map([...gear, ...comparisonGear, ...soloGear].map(item => [item.id,item]));
   const {item:itemButton} = window.WOW_POPUP;
-  const storageKey = 'wowforever-druid-progress-v1';
+  const {key:storageKey, read:progress, write} = window.WOW_PROGRESS;
   const $ = id => document.getElementById(id);
   const safe = value => String(value).replace(/[&<>"']/g,ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const specLabels = {feral:'貓德', resto:'恢復德'};
@@ -22,13 +22,6 @@
   };
   const requestedSpec = new URLSearchParams(location.search).get('spec');
   if (requestedSpec === 'feral' || requestedSpec === 'resto') $('soloSpec').value = requestedSpec;
-  function progress() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(storageKey));
-      if (saved?.version === 1 && ['owned','purchased','selected'].every(key => Array.isArray(saved[key]))) return saved;
-    } catch {}
-    return {version:1, owned:[], purchased:[], selected:tokens.filter(item => item.recommended).map(item => item.id), coinHeld:0};
-  }
 
   function render(state = progress()) {
     const spec = $('soloSpec').value;
@@ -77,7 +70,7 @@
     if (!id) return;
     const state = progress();
     state.owned = event.target.checked ? [...new Set([...state.owned,id])] : state.owned.filter(value => value !== id);
-    try { localStorage.setItem(storageKey,JSON.stringify(state)); }
+    try { write(state); }
     catch { $('soloCount').textContent = '這個瀏覽器未能儲存進度'; return; }
     if ($('soloMissing').checked) render(state);
   });

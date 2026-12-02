@@ -107,7 +107,7 @@
 .solo-card li+li {margin-top:.35rem}
 @media(max-width:780px) {
   .page-tabs {gap:0;padding:0 7px}
-  .page-tabs a {justify-content:center;text-align:center;padding:0 8px;flex:1;font-size:.83rem}
+  .page-tabs a {justify-content:center;text-align:center;padding:0 5px;flex:1;min-width:0;font-size:.83rem}
   .sidebar {top:auto;height:auto;overflow:visible}
   .solo-cards {grid-template-columns:1fr}
 }

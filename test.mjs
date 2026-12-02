@@ -132,3 +132,66 @@ for (const id of ['unstoppable-force','ice-barbed-spear','lifegiver']) {
   assert.ok(itemsById.get(id).steps.some(step => step.includes('獨自')));
 }
 console.log('通過：全部物品繁中屬性、特殊步驟、套裝版本和排名資料。');
+
+const memory = new Map();
+context.localStorage = {getItem: key => memory.get(key), setItem: (key,value) => memory.set(key,value)};
+for (const file of ['progress.js','planner-model.js']) {
+  vm.runInNewContext(readFileSync(new URL(file, import.meta.url), 'utf8'), context);
+}
+const progress = context.window.WOW_PROGRESS;
+const planner = context.window.WOW_PLANNER;
+const plan = (spec,state) => new Map(planner.build(spec,state).map(row => [row.label,row]));
+assert.equal(plan('feral',progress.read()).size, 17);
+assert.ok([...plan('resto',progress.read()).values()].every(row => !row.chosen && !row.blocked));
+
+memory.set(progress.key, JSON.stringify({
+  version:1,
+  owned:['eye-rend','feralheart-cap','theramore-gloves','wildheart-bracers','gift-elven-magi',
+    'brightwood-staff','penelope-rose','feralheart-gauntlets','don-julios-band','unstoppable-force','blackhand-breadth'],
+  purchased:['cutthroats-signet','serenity','adaptive-combat-assistant'],
+  selected:['shifters-belt'],
+  coinHeld:47
+}));
+const state = progress.read();
+assert.equal(state.coinHeld,47);
+assert.equal(state.selected[0],'shifters-belt');
+assert.equal(Object.keys(state.loadouts.feral).length,0);
+const collection = planner.collected(state);
+for (const id of ['eye-rend','wildheart-bracers','cutthroats-signet','serenity']) {
+  assert.ok(collection.some(item => item.id === id), `已收集裝備缺漏：${id}`);
+}
+for (const id of ['theramore-gloves','shifters-belt']) {
+  assert.ok(!collection.some(item => item.id === id), `不應顯示在收集清單：${id}`);
+}
+const cat = plan('feral',state);
+const resto = plan('resto',state);
+assert.equal(cat.get('頭部').chosen?.id,'feralheart-cap');
+assert.equal(cat.get('主手').chosen?.id,'unstoppable-force');
+assert.equal(cat.get('副手').blocked,true);
+assert.equal(cat.get('戒指 1').chosen?.id,'cutthroats-signet');
+assert.equal(cat.get('戒指 2').chosen?.id,'don-julios-band');
+assert.equal(resto.get('主手').chosen?.id,'gift-elven-magi');
+assert.equal(resto.get('副手').chosen?.id,'penelope-rose');
+assert.equal(resto.get('手套').chosen?.id,'feralheart-gauntlets');
+assert.equal(resto.get('頭部').chosen,null);
+assert.equal(planner.setChoice('feral',state,'頭部','raider-gloves'),false);
+assert.equal(planner.setChoice('feral',state,'頭部','eye-rend'),true);
+assert.equal(planner.setChoice('resto',state,'主手','brightwood-staff'),true);
+assert.equal(planner.setChoice('resto',state,'頭部',null),true);
+assert.equal(planner.setChoice('feral',state,'戒指 2','cutthroats-signet'),true);
+assert.equal(planner.setChoice('feral',state,'飾品 1','serenity'),true);
+const reloaded = progress.clean(JSON.parse(JSON.stringify(state)));
+progress.write(reloaded);
+const saved = progress.read();
+assert.equal(plan('feral',saved).get('頭部').chosen?.id,'eye-rend');
+assert.equal(plan('feral',saved).get('戒指 1').chosen?.id,'don-julios-band');
+assert.equal(plan('feral',saved).get('戒指 2').chosen?.id,'cutthroats-signet');
+assert.equal(plan('feral',saved).get('飾品 2').chosen?.id,'blackhand-breadth');
+assert.equal(plan('resto',saved).get('頭部').manual,true);
+assert.equal(plan('resto',saved).get('主手').chosen?.id,'brightwood-staff');
+assert.equal(plan('resto',saved).get('副手').blocked,true);
+assert.equal(planner.setChoice('resto',saved,'主手','auto'),true);
+assert.equal(plan('resto',saved).get('副手').chosen?.id,'penelope-rose');
+saved.owned = saved.owned.filter(id => id !== 'eye-rend');
+assert.equal(plan('feral',saved).get('頭部').chosen?.id,'feralheart-cap');
+console.log('通過：舊版進度、裝備收藏、雙專精配裝、雙手與唯一裝備限制。');

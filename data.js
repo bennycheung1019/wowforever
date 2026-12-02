@@ -242,9 +242,9 @@ window.WOW_DATA = {
   ],
   tokens: [
     {"id": "howlers-furs", "slot": "披風", "spec": "feral", "method": "真幣兌換", "price": 75, "recommended": false, "ref": "feral", "guideNote": "命中 1%、攻強 28；以 75 枚真幣購入。"},
-    {"id": "adaptive-combat-assistant", "slot": "飾品", "spec": "feral", "method": "真幣兌換", "price": 125, "recommended": false, "ref": "feral", "guideNote": "降低被閃躲與招架的機率；與其他同類真幣飾品共用唯一裝備限制。"},
+    {"id": "adaptive-combat-assistant", "equipGroup": "undermine-trinkets", "slot": "飾品", "spec": "feral", "method": "真幣兌換", "price": 125, "recommended": false, "ref": "feral", "guideNote": "降低被閃躲與招架的機率；與其他同類真幣飾品共用唯一裝備限制。"},
     {"id": "caretakers-cord", "slot": "腰帶", "spec": "resto", "method": "真幣兌換", "price": 100, "recommended": false, "ref": "resto", "guideNote": "100 枚真幣；治療、精神與耐力兼具。"},
-    {id:'serenity',name:'平靜力場',original:'Serenity Field',slot:'飾品',spec:'resto',price:125,recommended:true,ref:'resto'},
+    {id:'serenity',equipGroup:'undermine-trinkets',name:'平靜力場',original:'Serenity Field',slot:'飾品',spec:'resto',price:125,recommended:true,ref:'resto'},
     {id:'blessed-band',name:'祝福聖光指環',original:'Blessed Band of Light',slot:'戒指',spec:'resto',price:75,recommended:true,ref:'resto'},
     {id:'idol-synthesis',name:'Idol of Synthesis',slot:'神像',spec:'resto',price:50,recommended:true,ref:'resto'},
     {id:'howling-idol',slot:'神像',spec:'feral',price:50,recommended:false,ref:'feral'},

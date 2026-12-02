@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101914">
+  <meta name="description" content="用已取得的裝備配置 WoW Forever 貓德與恢復德，按部位查看空缺和替換選項。">
+  <title>我的配裝｜WoW Forever 德魯伊</title>
+  <link rel="stylesheet" href="styles.css?v=planner-1">
+  <link rel="stylesheet" href="planner.css?v=planner-1">
+  <script src="data.js?v=planner-1" defer></script>
+  <script src="item-details.js?v=horde-1" defer></script>
+  <script src="sets.js?v=horde-1" defer></script>
+  <script src="solo-data.js?v=horde-1" defer></script>
+  <script src="acquisition.js?v=horde-1" defer></script>
+  <script src="item-popup.js?v=horde-1" defer></script>
+  <script src="rankings.js?v=horde-1" defer></script>
+  <script src="progress.js?v=planner-1" defer></script>
+  <script src="planner-model.js?v=planner-1" defer></script>
+  <script src="planner.js?v=planner-1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至我的配裝</a>
+  <nav class="page-tabs" aria-label="裝備手冊分頁">
+    <a href="index.html">副本 Need 清單</a>
+    <a href="compare.html">裝備選擇指南</a>
+    <a href="solo.html">單人刷裝</a>
+    <a href="planner.html" aria-current="page">我的配裝</a>
+  </nav>
+  <main id="main" class="main planner-main">
+    <header class="topbar">
+      <div class="eyebrow">WOW FOREVER <span>/</span> 台服 Lv60 · 部落</div>
+      <div class="topbar-right"><span class="live-dot"></span> 儲存在此瀏覽器</div>
+    </header>
+    <section class="planner-intro" aria-labelledby="plannerTitle">
+      <div>
+        <h1 id="plannerTitle">我的配裝</h1>
+        <p>依收集進度自動填入該專精的已取得裝備。用「換裝」挑其他已取得的同部位裝備，點按或停留在裝備名稱上可查看繁中屬性。</p>
+      </div>
+      <a class="planner-collection-link" href="#collection">已收集裝備 <strong id="collectionBadge">0</strong></a>
+    </section>
+    <section class="planner-board panel" aria-label="裝備配置">
+      <header class="planner-board-header">
+        <div class="planner-specs" role="group" aria-label="配裝專精">
+          <button type="button" data-build-spec="feral" aria-pressed="true">貓德 DPS</button>
+          <button type="button" data-build-spec="resto" aria-pressed="false">恢復德</button>
+        </div>
+        <div id="plannerCoverage" class="planner-coverage" role="status" aria-live="polite"></div>
+      </header>
+      <p id="plannerStatus" class="planner-status" role="status" hidden></p>
+      <div id="equipment" class="planner-layout"></div>
+      <footer class="planner-board-footer">
+        <a id="plannerGuide" href="compare.html">查看這個專精的裝備指南</a>
+      </footer>
+    </section>
+    <section id="collection" class="planner-collection" aria-labelledby="collectionTitle">
+      <header>
+        <h2 id="collectionTitle">已收集裝備</h2>
+        <span id="collectionCount" class="planner-count"></span>
+      </header>
+      <div id="collectionEmpty" class="empty" hidden>
+        還沒有收集紀錄。到 <a href="index.html">副本 Need 清單</a>、<a href="compare.html">裝備選擇指南</a>或<a href="solo.html">單人刷裝</a>勾選「已取得」或「已兌換」。
+      </div>
+      <div id="collectionItems" class="collection-grid"></div>
+    </section>
+    <noscript>請啟用 JavaScript 以讀取收集進度及調整配裝。</noscript>
+    <footer>非官方個人清單 · WoW Forever 德魯伊裝備手冊</footer>
+  </main>
+</body>
+</html>

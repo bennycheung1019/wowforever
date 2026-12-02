@@ -8,24 +8,17 @@
   const items = new Map([...gear, ...tokens, ...upgrades, ...comparisonGear, ...soloGear].map(item => [item.id, item]));
   const soloRoutes = new Map(window.WOW_SOLO_ROUTES.map(route => [route.id,route]));
   const rankSearchAliases = {1:'bis', 2:'第二選 第2選 替代 BiS Alternative BiS', 3:'Great'};
-  const storageKey = 'wowforever-druid-progress-v1';
+  const {key:storageKey, read:progress, write} = window.WOW_PROGRESS;
   const $ = id => document.getElementById(id);
   let spec = new URLSearchParams(location.search).get('spec') === 'resto' ? 'resto' : 'feral';
 
   const safe = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  function progress() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(storageKey));
-      if (saved?.version === 1 && ['owned','purchased','selected'].every(key => Array.isArray(saved[key]))) return saved;
-    } catch {}
-    return {version:1, owned:[], purchased:[], selected:tokens.filter(item => item.recommended).map(item => item.id), coinHeld:0};
-  }
   function isOwned(item, state) { return state[item.price ? 'purchased' : 'owned'].includes(item.id); }
   function setOwned(item, owned) {
     const state = progress();
     const key = item.price ? 'purchased' : 'owned';
     state[key] = owned ? [...new Set([...state[key], item.id])] : state[key].filter(id => id !== item.id);
-    try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+    try { write(state); } catch {}
   }
   function checkbox(item, state) {
     const label = item.price ? '已兌換' : '已取得';

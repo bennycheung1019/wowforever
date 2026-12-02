@@ -6,14 +6,15 @@
   <meta name="theme-color" content="#101914">
   <meta name="description" content="WoW Forever 台服 60 級德魯伊貓德與恢復德副本裝備及代幣清單。">
   <title>德魯伊裝備手冊｜WoW Forever</title>
-  <link rel="stylesheet" href="styles.css?v=horde-1">
-  <script src="data.js?v=horde-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=planner-1">
+  <script src="data.js?v=planner-1" defer></script>
   <script src="item-details.js?v=horde-1" defer></script>
   <script src="sets.js?v=horde-1" defer></script>
   <script src="solo-data.js?v=horde-1" defer></script>
   <script src="acquisition.js?v=horde-1" defer></script>
   <script src="item-popup.js?v=horde-1" defer></script>
-  <script src="app.js?v=horde-1" defer></script>
+  <script src="progress.js?v=planner-1" defer></script>
+  <script src="app.js?v=planner-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至裝備清單</a>
@@ -21,6 +22,7 @@
     <a href="index.html" aria-current="page">副本 Need 清單</a>
     <a href="compare.html">裝備選擇指南</a>
     <a href="solo.html">單人刷裝</a>
+    <a href="planner.html">我的配裝</a>
   </nav>
   <div class="shell">
     <aside class="sidebar" aria-label="副本導覽">
@@ -60,7 +62,7 @@
 
       <section id="tokens" class="panel token-panel" aria-labelledby="tokenTitle"><div class="section-heading"><div><div class="kicker">真幣兌換</div><h2 id="tokenTitle">先比較飾品與戒指</h2><p>先前討論的兌換目標為平靜力場與祝福聖光指環；近期版本曾調整平靜力場屬性，請先看提示框，再決定是否兌換。</p></div><span class="currency-chip">◈ Tarnished Undermine Real</span></div><div class="coin-summary"><label for="coinHeld">目前持有真幣<input id="coinHeld" inputmode="numeric" type="number" min="0" step="1" value="0"></label><div><span>已選目標總價</span><strong id="coinTarget">0</strong></div><div><span>尚需</span><strong id="coinGap">0</strong></div></div><div id="tokenList" class="token-list"></div><p class="token-note">近期版本曾調整平靜力場等物品；本頁的預設兌換目標沿用先前討論，購買前請核對遊戲內屬性。勾選「已兌換」才會從尚需真幣扣除。價格以來源列出的商人價為準；進遊戲購買前仍請核對商人與當前版本。</p></section>
 
-      <section class="lower-grid"><div class="panel info-panel"><div class="kicker">使用提醒</div><h2>需求之前，先看來源</h2><ul><li>標為「任務」的物品不是 Boss 直接掉落，不應在掉落視窗等它。</li><li>「區域掉落」不是指定 Boss 保證掉落。</li><li>以治療專精組隊時，貓德裝備的主副專精需求請先和隊友確認。</li></ul></div><div class="panel backup-panel"><div class="kicker">進度管理</div><h2>把進度帶到另一台裝置</h2><p>資料只存在目前瀏覽器。下載備份後，可在另一台裝置匯入；匯入會取代該裝置目前的進度。</p><div class="backup-actions"><button id="exportBtn" type="button" class="primary-btn">下載進度備份</button><label class="secondary-btn" for="importFile">匯入備份</label><input id="importFile" type="file" accept="application/json,.json" hidden></div><p id="status" class="status" role="status" aria-live="polite"></p></div></section>
+      <section class="lower-grid"><div class="panel info-panel"><div class="kicker">使用提醒</div><h2>需求之前，先看來源</h2><ul><li>標為「任務」的物品不是 Boss 直接掉落，不應在掉落視窗等它。</li><li>「區域掉落」不是指定 Boss 保證掉落。</li><li>以治療專精組隊時，貓德裝備的主副專精需求請先和隊友確認。</li></ul></div><div class="panel backup-panel"><div class="kicker">進度管理</div><h2>把進度帶到另一台裝置</h2><p>收集、真幣與配裝進度都存在目前瀏覽器。下載備份後，可在另一台裝置匯入；匯入會取代該裝置目前的進度。</p><div class="backup-actions"><button id="exportBtn" type="button" class="primary-btn">下載進度備份</button><label class="secondary-btn" for="importFile">匯入備份</label><input id="importFile" type="file" accept="application/json,.json" hidden></div><p id="status" class="status" role="status" aria-live="polite"></p></div></section>
 
       <section id="sources" class="sources"><div class="kicker">資料透明度</div><h2>來源與待核對項目</h2><p>本頁依 2026 年 12 月 1 日可查的 Forever 專用攻略整理。「攻略核對」表示裝備與來源見於 Forever 攻略，並不等於已在台服角色上實測。繁中名稱以 MetaForge、MetaBot 與 Wowhead 為參考，保留英文原名供搜尋。停留或點按物品名稱可查看 Forever 繁中屬性；屬性快照為 2026 年 12 月 1 日。提示框逐件標示繁中名稱來源，舊譯或暫譯會註明。</p><div class="source-links"><a href="https://metabot.gg/zh_TW/wow-forever/items" target="_blank" rel="noopener noreferrer">MetaBot Forever 繁中資料庫 ↗</a><a href="https://metaforge.app/wow-forever/zh-tw/database/items" target="_blank" rel="noopener noreferrer">MetaForge Forever 繁中資料庫 ↗</a><a href="https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-dps" target="_blank" rel="noopener noreferrer">貓德 Forever 裝備攻略 ↗</a><a href="https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear" target="_blank" rel="noopener noreferrer">恢復德 Forever 裝備攻略 ↗</a><a href="https://www.wowhead.com/forever/guide/currency/tarnished-undermine-real-overview" target="_blank" rel="noopener noreferrer">Forever 真幣價目表 ↗</a></div><p class="source-warning">截至 2026 年 12 月 1 日，已逐件核對物品 ID、Forever 來源與真幣價格。若專精攻略與個別物品紀錄不同，優先參考物品頁及副本紀錄。物品效果與後續改動以遊戲內為準。</p></section>
       <footer>非官方個人清單 · WoW Forever 德魯伊裝備手冊</footer>

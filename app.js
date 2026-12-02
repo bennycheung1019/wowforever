@@ -1,35 +1,18 @@
 (() => {
   'use strict';
-  const { gear:allGear, dungeons, tokens:allTokens, comparisonGear, soloGear, isHordeGear } = window.WOW_DATA;
+  const { gear:allGear, dungeons, tokens:allTokens, isHordeGear } = window.WOW_DATA;
   const gear = allGear.filter(isHordeGear);
   const tokens = allTokens.filter(isHordeGear);
   const {item:itemLink, route:routeLink} = window.WOW_POPUP;
   const matchesDungeon = (item, id) => (item.dungeons || [item.dungeon]).includes(id);
-  const STORAGE_KEY = 'wowforever-druid-progress-v1';
-  const allGearIds = new Set([...allGear, ...window.WOW_SET.upgrades, ...comparisonGear, ...soloGear].map(item => item.id));
-  const allTokenIds = new Set(allTokens.map(item => item.id));
-  const defaults = () => ({ version: 1, owned: [], purchased: [], selected: tokens.filter(item => item.recommended).map(item => item.id), coinHeld: 0 });
+  const {key:STORAGE_KEY, clean:cleanState, read:load, write} = window.WOW_PROGRESS;
   let state = load();
   const requestedDungeon = new URLSearchParams(location.search).get('dungeon');
   let dungeon = dungeons.some(entry => entry.id === requestedDungeon) ? requestedDungeon : 'all';
   const $ = id => document.getElementById(id);
 
-  function cleanState(input) {
-    if (!input || typeof input !== 'object' || input.version !== 1 || !Array.isArray(input.owned) || !Array.isArray(input.purchased) || !Array.isArray(input.selected)) throw new Error('備份格式不正確。');
-    return {
-      version: 1,
-      owned: [...new Set(input.owned.filter(id => typeof id === 'string' && allGearIds.has(id)))],
-      purchased: [...new Set(input.purchased.filter(id => typeof id === 'string' && allTokenIds.has(id)))],
-      selected: [...new Set(input.selected.filter(id => typeof id === 'string' && allTokenIds.has(id)))],
-      coinHeld: Number.isSafeInteger(input.coinHeld) && input.coinHeld >= 0 ? input.coinHeld : 0
-    };
-  }
-  function load() {
-    try { const saved = localStorage.getItem(STORAGE_KEY); return saved ? cleanState(JSON.parse(saved)) : defaults(); }
-    catch { return defaults(); }
-  }
   function save() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); setStatus('已自動儲存進度。'); }
+    try { write(state); setStatus('已自動儲存進度。'); }
     catch { setStatus('瀏覽器無法儲存，請下載備份。'); }
   }
   function setStatus(message) { $('status').textContent = message; }
@@ -132,7 +115,7 @@
     try {
       if (file.size > 100000) throw new Error('檔案過大，請選擇本站匯出的備份。');
       const imported = cleanState(JSON.parse(await file.text()));
-      if (!confirm('匯入會取代此瀏覽器目前的收集與真幣進度。確定繼續？')) return;
+      if (!confirm('匯入會取代此瀏覽器目前的收集、真幣與配裝進度。確定繼續？')) return;
       state = imported; save(); render(); setStatus('備份已匯入。');
     } catch (error) { setStatus(error.message || '無法讀取備份。'); }
     finally { event.target.value = ''; }
